@@ -2,12 +2,12 @@ import { getService } from "./services";
 
 export type VehicleInfo = {
   registration: string;
-  make: string;
-  model?: string;
+  make: string | null;
+  model?: string | null;
   year: number;
-  engineSize: string; // e.g. "1998cc"
-  fuelType: string; // PETROL | DIESEL | HYBRID | ELECTRIC
-  colour?: string;
+  engineSize?: string | null; // e.g. "1998cc"
+  fuelType?: string | null; // PETROL | DIESEL | HYBRID | ELECTRIC
+  colour?: string | null;
 };
 
 const premiumMakes = ["BMW", "MERCEDES", "MERCEDES-BENZ", "AUDI", "JAGUAR", "LAND ROVER", "PORSCHE", "LEXUS", "TESLA", "VOLVO"];
