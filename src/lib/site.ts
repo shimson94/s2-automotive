@@ -3,7 +3,7 @@ export const site = {
   tagline: "Birmingham's trusted independent garage",
   description:
     "Independent mechanics & car sales in Birmingham. Servicing, diagnostics, brakes, suspension and repairs — all backed by a 3-month warranty.",
-  url: "https://s2automotive.co.uk",
+  url: "https://s2automotive.com",
   phone: process.env.NEXT_PUBLIC_PHONE || "+44 7915 849173",
   phoneHref: `tel:${(process.env.NEXT_PUBLIC_PHONE || "+44 7915 849173").replace(/\s/g, "")}`,
   whatsapp: `https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP || "447915849173"}`,
