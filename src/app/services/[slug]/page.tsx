@@ -116,7 +116,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
               <li className="flex gap-2"><ShieldCheck size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />3-month parts & labour warranty</li>
               <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />Fixed quote before any work starts</li>
             </ul>
-            <Link href="/booking" className="btn-primary mt-6 w-full">Book now</Link>
+            <Link href="/contact" className="btn-primary mt-6 w-full">Book now</Link>
             <p className="mt-3 text-center text-xs text-ink-500">Get an instant estimate for your exact car on the booking page.</p>
           </div>
         </aside>

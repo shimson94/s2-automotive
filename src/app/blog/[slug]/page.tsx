@@ -43,7 +43,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           <p className="font-display font-semibold">Need a hand with this?</p>
           <p className="text-sm text-ink-400">Book in and we'll sort it — 3-month warranty on all work.</p>
         </div>
-        <Link href="/booking" className="btn-primary">Book an appointment</Link>
+        <Link href="/contact" className="btn-primary">Book an appointment</Link>
       </div>
     </article>
   );

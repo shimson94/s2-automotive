@@ -2,14 +2,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X, Phone, Wrench } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
+import Image from "next/image";
 import ThemeToggle from "./ThemeToggle";
 import { site } from "@/lib/site";
 
 const nav = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/blog", label: "Blog" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact", label: "Contact" }
@@ -35,14 +35,16 @@ export default function Header() {
         scrolled ? "border-b border-white/10 bg-ink-950/85 backdrop-blur-lg" : "bg-transparent"
       }`}
     >
-      <div className="container-s2 flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2" aria-label="S2 Automotive home">
-          <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-500 text-ink-950 shadow-glow">
-            <Wrench size={18} strokeWidth={2.5} />
-          </span>
-          <span className="font-display text-lg font-bold tracking-tight">
-            S2 <span className="text-brand-500">Automotive</span>
-          </span>
+      <div className="container-s2 flex h-32 items-center justify-between gap-4">
+        <Link href="/" aria-label="S2 Automotive home">
+          <Image
+            src="/images/logo.png"
+            alt="S2 Automotive"
+            width={1536}
+            height={1024}
+            className="h-28 w-auto"
+            priority
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
@@ -61,11 +63,10 @@ export default function Header() {
 
         <div className="hidden items-center gap-2 lg:flex">
           <ThemeToggle />
-          <Link href="/portal" className="btn-ghost text-sm">My Garage</Link>
           <a href={site.phoneHref} className="btn-secondary">
             <Phone size={16} /> {site.phone}
           </a>
-          <Link href="/booking" className="btn-primary">Book Now</Link>
+          <Link href="/contact" className="btn-primary">Enquire</Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -89,10 +90,9 @@ export default function Header() {
                 {n.label}
               </Link>
             ))}
-            <Link href="/portal" className="rounded-lg px-3 py-3 text-base font-medium text-ink-200 hover:bg-white/5">My Garage</Link>
             <div className="mt-2 flex gap-2 px-3">
               <a href={site.phoneHref} className="btn-secondary flex-1"><Phone size={16} /> Call</a>
-              <Link href="/booking" className="btn-primary flex-1">Book Now</Link>
+              <Link href="/contact" className="btn-primary flex-1">Enquire</Link>
             </div>
           </nav>
         </div>

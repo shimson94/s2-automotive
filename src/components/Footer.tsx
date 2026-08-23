@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin, Clock, ShieldCheck, Wrench } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, MapPin, Clock, ShieldCheck } from "lucide-react";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 
@@ -8,9 +9,14 @@ export default function Footer() {
     <footer className="mt-24 border-t border-white/10 bg-ink-900/50">
       <div className="container-s2 grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="mb-4 flex items-center gap-2">
-            <span className="grid h-8 w-8 place-items-center rounded-lg bg-brand-500 text-ink-950"><Wrench size={16} /></span>
-            <span className="font-display font-bold">S2 Automotive</span>
+          <div className="mb-4">
+            <Image
+              src="/images/logo.png"
+              alt="S2 Automotive"
+              width={1536}
+              height={1024}
+              className="h-20 w-auto"
+            />
           </div>
           <p className="text-sm text-ink-400">{site.description}</p>
           <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-brand-400">
@@ -32,7 +38,7 @@ export default function Footer() {
         <div>
           <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-ink-300">Quick Links</h3>
           <ul className="space-y-2 text-sm">
-            {[["/booking", "Book an appointment"], ["/portal", "Customer portal"], ["/gallery", "Gallery"], ["/blog", "Blog & guides"], ["/faqs", "FAQs"], ["/about", "About us"], ["/contact", "Contact"]].map(([href, label]) => (
+            {[["/booking", "Get a quote"], ["/blog", "Blog & guides"], ["/faqs", "FAQs"], ["/about", "About us"], ["/contact", "Contact"]].map(([href, label]) => (
               <li key={href}><Link href={href} className="text-ink-400 transition-colors hover:text-brand-400">{label}</Link></li>
             ))}
           </ul>

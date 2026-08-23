@@ -29,7 +29,7 @@ export default function HomePage() {
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,.15),transparent_50%)]" aria-hidden />
         <div className="container-s2 grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
           <div className="animate-fade-up">
-            <p className="eyebrow"><Sparkles size={12} className="mr-1 inline" aria-hidden />Birmingham · Serving Halesowen & the Black Country</p>
+            <p className="eyebrow"><Sparkles size={12} className="mr-1 inline" aria-hidden />Birmingham's independent garage</p>
             <h1 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
               Honest repairs.<br />
               <span className="text-brand-500">Dealer-level</span> diagnostics.
@@ -38,7 +38,7 @@ export default function HomePage() {
               Independent mechanics & car sales you can trust. Servicing, brakes, suspension and diagnostics — every job backed by our 3-month warranty.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/booking" className="btn-primary text-base"><CalendarCheck size={18} /> Book Now</Link>
+              <Link href="/contact" className="btn-primary text-base"><CalendarCheck size={18} /> Enquire Now</Link>
               <a href={site.phoneHref} className="btn-secondary text-base"><Phone size={18} /> Call Now</a>
             </div>
             <p className="mt-4 text-sm text-ink-500">
@@ -69,7 +69,7 @@ export default function HomePage() {
 
           <div className="relative animate-fade-up" style={{ animationDelay: ".15s" }}>
             <ImagePlaceholder label="Workshop hero photo — replace with your best shot of the workshop floor" ratio="aspect-[4/3]" />
-            <div className="glass absolute -bottom-5 left-5 right-5 flex items-center gap-3 p-4">
+            <div className="glass absolute bottom-4 left-5 right-5 flex items-center gap-3 p-4">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-400"><ShieldCheck size={20} aria-hidden /></span>
               <div>
                 <p className="text-sm font-semibold">3-month warranty on all work</p>
@@ -159,7 +159,7 @@ export default function HomePage() {
               <Award size={22} className="mb-3 text-brand-500" aria-hidden />
               <h3 className="font-semibold">{o.t}</h3>
               <p className="mt-2 text-sm text-ink-400">{o.d}</p>
-              <Link href="/booking" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-400 hover:text-brand-300">
+              <Link href="/contact" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-400 hover:text-brand-300">
                 Book now <ArrowRight size={14} aria-hidden />
               </Link>
             </div>
@@ -193,8 +193,7 @@ export default function HomePage() {
               <li className="flex items-start gap-3"><Clock size={18} className="mt-0.5 text-brand-500" aria-hidden /><span>{site.hours.map((h) => <span key={h.d} className="block">{h.d}: {h.h}</span>)}</span></li>
             </ul>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/booking" className="btn-primary">Book an appointment</Link>
-              <Link href="/contact" className="btn-secondary">Contact us</Link>
+              <Link href="/contact" className="btn-primary">Make an enquiry</Link>
             </div>
           </div>
           <iframe

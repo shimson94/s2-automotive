@@ -7,9 +7,9 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          50: "#fff7ed", 100: "#ffedd5", 200: "#fed7aa", 300: "#fdba74",
-          400: "#fb923c", 500: "#f97316", 600: "#ea580c", 700: "#c2410c",
-          800: "#9a3412", 900: "#7c2d12"
+          50: "#faf5ff", 100: "#f3e8ff", 200: "#e9d5ff", 300: "#d8b4fe",
+          400: "#c084fc", 500: "#a855f7", 600: "#9333ea", 700: "#7e22ce",
+          800: "#6b21a8", 900: "#581c87"
         },
         ink: {
           50: "#f6f7f9", 100: "#eceef2", 200: "#d5dae2", 300: "#b1bac9",
@@ -32,7 +32,7 @@ const config: Config = {
         shimmer: { from: { backgroundPosition: "200% 0" }, to: { backgroundPosition: "-200% 0" } }
       },
       boxShadow: {
-        glow: "0 0 40px -10px rgba(249,115,22,.45)",
+        glow: "0 0 40px -10px rgba(168,85,247,.45)",
         card: "0 4px 24px -8px rgba(8,11,20,.25)"
       }
     }
