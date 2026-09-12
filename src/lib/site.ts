@@ -18,8 +18,7 @@ export const site = {
     { d: "Sunday", h: "Closed" }
   ],
   yearsInBusiness: 3,
-  googleRating: 4.9,
-  reviewCount: 180
+  googleRating: 5.0
 };
 
 export const slots = [

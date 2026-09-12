@@ -103,7 +103,7 @@ export const services: Service[] = [
     priceFrom: 79,
     priceTo: 450,
     priceOnRequest: true,
-    turnaround: "1–3 days depending on parts",
+    turnaround: "Varies by job — quoted upfront",
     urgency: "1-3 days",
     category: "repair",
     symptoms: ["Knocking or clunking over bumps", "Car sitting low on one corner", "Uneven tyre wear", "Wandering or vague steering", "Excessive bouncing"],

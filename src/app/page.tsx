@@ -1,10 +1,12 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import {
-  Phone, CalendarCheck, Star, ShieldCheck, Award, BadgeCheck,
+  Phone, CalendarCheck, Star, ShieldCheck, Award,
   PoundSterling, Zap, ArrowRight, MapPin, Clock, Sparkles
 } from "lucide-react";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
+import { getGooglePlaceData } from "@/lib/google-places";
 import { generalFaqs } from "@/lib/faqs";
 import ServiceIcon from "@/components/ServiceIcon";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
@@ -13,13 +15,14 @@ import BeforeAfter from "@/components/home/BeforeAfter";
 import FAQAccordion from "@/components/FAQAccordion";
 
 const whyUs = [
-  { icon: BadgeCheck, title: "Quality parts", body: "Branded, manufacturer-grade parts on every job. Never cheap unbranded components." },
   { icon: PoundSterling, title: "Transparent pricing", body: "Fixed quotes before work starts. Extra work only ever with your approval — with photos." },
   { icon: Zap, title: "Same-day options", body: "Diagnostics, oil changes and most brake jobs turned around the same day." },
   { icon: ShieldCheck, title: "Dealer-level diagnostics", body: "Top-of-the-range computer scanners covering all major makes — without the dealer price." }
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { rating: liveRating } = await getGooglePlaceData();
+  const googleRating = liveRating ?? site.googleRating;
   return (
     <>
       {/* Hero */}
@@ -48,9 +51,9 @@ export default function HomePage() {
               <div className="glass p-4 text-center">
                 <dt className="sr-only">Google rating</dt>
                 <dd className="flex items-center justify-center gap-1 font-display text-2xl font-bold">
-                  {site.googleRating}<Star size={16} className="fill-brand-400 text-brand-400" aria-hidden />
+                  {googleRating}<Star size={16} className="fill-brand-400 text-brand-400" aria-hidden />
                 </dd>
-                <dd className="mt-1 text-xs text-ink-400">{site.reviewCount}+ Google reviews</dd>
+                <dd className="mt-1 text-xs text-ink-400">Google rating</dd>
               </div>
               <div className="glass p-4 text-center">
                 <dt className="sr-only">Experience</dt>
@@ -58,9 +61,9 @@ export default function HomePage() {
                 <dd className="mt-1 text-xs text-ink-400">Years in business</dd>
               </div>
               <div className="glass p-4 text-center">
-                <dt className="sr-only">All makes</dt>
-                <dd className="font-display text-2xl font-bold">All</dd>
-                <dd className="mt-1 text-xs text-ink-400">Makes & models</dd>
+                <dt className="sr-only">Fixed quotes</dt>
+                <dd className="font-display text-2xl font-bold">Fixed</dd>
+                <dd className="mt-1 text-xs text-ink-400">Quotes before we start</dd>
               </div>
             </dl>
           </div>
@@ -130,7 +133,9 @@ export default function HomePage() {
       <section className="container-s2 py-20" aria-labelledby="reviews-heading">
         <p className="eyebrow">Reviews</p>
         <h2 id="reviews-heading" className="section-title mb-10">What customers say</h2>
-        <Testimonials />
+        <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-ink-900/50" />}>
+          <Testimonials />
+        </Suspense>
       </section>
 
       {/* Before / After */}
@@ -149,7 +154,7 @@ export default function HomePage() {
         <div className="grid gap-5 md:grid-cols-3">
           {[
             { t: "Free brake check", d: "Book any service and we'll inspect your brakes free — with photos of what we find.", tag: "Free" },
-            { t: "£10 off full service", d: "Mention code S2WEB10 when booking a full service online.", tag: "Save £10" },
+            { t: "£10 off full service", d: "Limited time deal — £10 off when you book a full service.", tag: "Save £10" },
             { t: "Diagnostic fee refunded", d: "Full diagnostic fee refunded when we do the repair.", tag: "Popular" }
           ].map((o) => (
             <div key={o.t} className="card card-hover relative overflow-hidden p-6">
