@@ -22,7 +22,7 @@ export const posts: Post[] = [
       "A knock or clunk over speed bumps is one of the most common issues we see — and one of the cheapest to fix if caught early.",
       "The usual suspects, in order of likelihood: drop links (small connecting rods that wear quickly on our pothole-rich roads), anti-roll bar bushes, top mounts, and ball joints. Each makes a slightly different noise, which is why we always road test before quoting.",
       "Left alone, a £40 drop link can wear the parts around it and turn into a £300 job. Worse, worn ball joints are an MOT failure and a genuine safety risk.",
-      "Our approach: road test, ramp inspection, then photos of the worn part next to a new one so you can see exactly why it needs changing. Suspension work starts from £79 with our 3-month warranty."
+      "Our approach: road test, ramp inspection, then photos of the worn part next to a new one so you can see exactly why it needs changing. Book an inspection and we'll quote you before touching anything."
     ]
   },
   {
@@ -34,7 +34,7 @@ export const posts: Post[] = [
       "Oil change intervals cause endless debate. The honest answer: it depends on your engine, your oil, and how you drive.",
       "Modern long-life oils can genuinely go 12,000–18,000 miles in ideal conditions. But short urban trips — the school run, the supermarket — are the hardest miles an engine does. The oil never fully warms up, moisture and fuel build up in it, and it degrades far faster than the sticker suggests.",
       "Our rule of thumb for Birmingham driving: every 9,000 miles or 12 months, whichever comes first. Diesels with DPFs doing mostly short trips should aim shorter.",
-      "It's the cheapest insurance your engine can buy — from £39.99 here, done in under an hour while you wait."
+      "It's the cheapest insurance your engine can buy — from £30 here, done in under an hour while you wait."
     ]
   },
   {

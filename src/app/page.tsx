@@ -1,7 +1,7 @@
 import Link from "next/link";
 import {
-  Phone, CalendarCheck, Star, ShieldCheck, Award, Users, BadgeCheck,
-  PoundSterling, Zap, Truck, ArrowRight, MapPin, Clock, Sparkles
+  Phone, CalendarCheck, Star, ShieldCheck, Award, BadgeCheck,
+  PoundSterling, Zap, ArrowRight, MapPin, Clock, Sparkles
 } from "lucide-react";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
@@ -13,12 +13,10 @@ import BeforeAfter from "@/components/home/BeforeAfter";
 import FAQAccordion from "@/components/FAQAccordion";
 
 const whyUs = [
-  { icon: Users, title: "Experienced technicians", body: "Time-served mechanics who explain everything in plain English — no jargon, no upselling." },
-  { icon: ShieldCheck, title: "3-month warranty", body: "Every repair covered on parts and labour. If it's not right, we make it right — free." },
   { icon: BadgeCheck, title: "Quality parts", body: "Branded, manufacturer-grade parts on every job. Never cheap unbranded components." },
   { icon: PoundSterling, title: "Transparent pricing", body: "Fixed quotes before work starts. Extra work only ever with your approval — with photos." },
   { icon: Zap, title: "Same-day options", body: "Diagnostics, oil changes and most brake jobs turned around the same day." },
-  { icon: Truck, title: "Collection & delivery", body: "Can't get to us? We'll collect your car and return it — ask when booking." }
+  { icon: ShieldCheck, title: "Dealer-level diagnostics", body: "Top-of-the-range computer scanners covering all major makes — without the dealer price." }
 ];
 
 export default function HomePage() {
@@ -35,7 +33,7 @@ export default function HomePage() {
               <span className="text-brand-500">Dealer-level</span> diagnostics.
             </h1>
             <p className="mt-5 max-w-lg text-lg text-ink-400">
-              Independent mechanics & car sales you can trust. Servicing, brakes, suspension and diagnostics — every job backed by our 3-month warranty.
+              Independent mechanics & car sales you can trust. Servicing, brakes, suspension and diagnostics — transparent prices, fixed quotes.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/contact" className="btn-primary text-base"><CalendarCheck size={18} /> Enquire Now</Link>
@@ -60,9 +58,9 @@ export default function HomePage() {
                 <dd className="mt-1 text-xs text-ink-400">Years in business</dd>
               </div>
               <div className="glass p-4 text-center">
-                <dt className="sr-only">Warranty</dt>
-                <dd className="font-display text-2xl font-bold">3<span className="text-base">mo</span></dd>
-                <dd className="mt-1 text-xs text-ink-400">Warranty on all work</dd>
+                <dt className="sr-only">All makes</dt>
+                <dd className="font-display text-2xl font-bold">All</dd>
+                <dd className="mt-1 text-xs text-ink-400">Makes & models</dd>
               </div>
             </dl>
           </div>
@@ -72,8 +70,8 @@ export default function HomePage() {
             <div className="glass absolute bottom-4 left-5 right-5 flex items-center gap-3 p-4">
               <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-400"><ShieldCheck size={20} aria-hidden /></span>
               <div>
-                <p className="text-sm font-semibold">3-month warranty on all work</p>
-                <p className="text-xs text-ink-400">Parts & labour, no small print</p>
+                <p className="text-sm font-semibold">Dealer-level diagnostics</p>
+                <p className="text-xs text-ink-400">All makes & models covered</p>
               </div>
             </div>
           </div>
@@ -103,7 +101,7 @@ export default function HomePage() {
               <h3 className="font-display text-lg font-semibold">{s.name}</h3>
               <p className="mt-2 text-sm text-ink-400">{s.short}</p>
               <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4 text-sm">
-                <span className="font-semibold text-brand-400">From £{s.priceFrom}</span>
+                <span className="font-semibold text-brand-400">{s.priceOnRequest ? "Quote on request" : `From £${s.priceFrom}`}</span>
                 <span className="text-xs text-ink-500">{s.urgency === "same-day" ? "Same day" : s.turnaround}</span>
               </div>
             </Link>
@@ -152,7 +150,7 @@ export default function HomePage() {
           {[
             { t: "Free brake check", d: "Book any service and we'll inspect your brakes free — with photos of what we find.", tag: "Free" },
             { t: "£10 off full service", d: "Mention code S2WEB10 when booking a full service online.", tag: "Save £10" },
-            { t: "Diagnostic fee refunded", d: "The £45 scan fee comes off your bill when we do the repair.", tag: "Popular" }
+            { t: "Diagnostic fee refunded", d: "Full diagnostic fee refunded when we do the repair.", tag: "Popular" }
           ].map((o) => (
             <div key={o.t} className="card card-hover relative overflow-hidden p-6">
               <span className="absolute right-4 top-4 rounded-full bg-brand-500/15 px-2.5 py-1 text-xs font-bold text-brand-400">{o.tag}</span>

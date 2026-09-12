@@ -33,6 +33,7 @@ export default function ServicesExplorer() {
   const filtered = useMemo(() => services.filter((s) => {
     if (cat !== "all" && s.category !== cat) return false;
     if (urg !== "any" && s.urgency !== urg) return false;
+    if (s.priceOnRequest && band !== "any") return false;
     if (band === "under100" && s.priceFrom >= 100) return false;
     if (band === "100-250" && (s.priceFrom < 100 || s.priceFrom > 250)) return false;
     if (band === "over250" && s.priceFrom <= 250) return false;
@@ -78,7 +79,7 @@ export default function ServicesExplorer() {
             <h2 className="font-display text-lg font-semibold">{s.name}</h2>
             <p className="mt-2 text-sm text-ink-400">{s.short}</p>
             <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4 text-sm">
-              <span className="font-semibold text-brand-400">From £{s.priceFrom}</span>
+              <span className="font-semibold text-brand-400">{s.priceOnRequest ? "Quote on request" : `From £${s.priceFrom}`}</span>
               <span className="inline-flex items-center gap-1 text-xs text-ink-500">Details <ArrowRight size={13} aria-hidden /></span>
             </div>
           </Link>

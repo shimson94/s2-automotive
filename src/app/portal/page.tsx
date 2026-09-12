@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Car, CalendarDays, FileText, Bell, ShieldCheck, LogOut, Info } from "lucide-react";
+import { Car, CalendarDays, FileText, Bell, LogOut, Info } from "lucide-react";
 import { getSupabase, supabaseConfigured } from "@/lib/supabase";
 import { demoBookings, statusLabels } from "@/lib/demo";
 import StatusTracker from "@/components/portal/StatusTracker";
@@ -60,7 +60,7 @@ export default function PortalPage() {
       <div className="container-s2 flex min-h-[50vh] items-center justify-center py-16">
         <div className="card max-w-md p-8 text-center">
           <h1 className="font-display text-2xl font-bold">My Garage</h1>
-          <p className="mt-3 text-sm text-ink-400">Sign in to see your bookings, saved vehicles, repair status, invoices and warranty details.</p>
+          <p className="mt-3 text-sm text-ink-400">Sign in to see your bookings, saved vehicles, repair status and invoices.</p>
           <Link href="/portal/login" className="btn-primary mt-6 w-full">Sign in / Register</Link>
         </div>
       </div>
@@ -142,7 +142,7 @@ export default function PortalPage() {
           </ul>
         </section>
 
-        {/* Invoices + warranty */}
+        {/* Invoices */}
         <section className="card p-6" aria-labelledby="invoices-h">
           <h2 id="invoices-h" className="mb-4 flex items-center gap-2 font-display font-semibold"><FileText size={18} className="text-brand-500" aria-hidden /> Invoices</h2>
           <ul className="space-y-3 text-sm">
@@ -156,10 +156,6 @@ export default function PortalPage() {
               </li>
             ))}
           </ul>
-          <p className="mt-4 flex items-start gap-2 border-t border-white/10 pt-4 text-xs text-ink-400">
-            <ShieldCheck size={15} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />
-            All work above is covered by our 3-month parts & labour warranty from the invoice date.
-          </p>
         </section>
       </div>
     </div>

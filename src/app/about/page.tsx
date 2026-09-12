@@ -4,19 +4,19 @@ import ImagePlaceholder from "@/components/ImagePlaceholder";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "S2 Automotive is a Birmingham independent garage built on honest work, quality parts and straight-talking service — backed by a 3-month warranty on every job."
+  description: "S2 Automotive is a Birmingham independent garage built on honest work, quality parts and straight-talking service — fixed quotes, transparent pricing."
 };
 
 const values = [
   { icon: Handshake, title: "Straight talking", body: "We explain the fault, show you the part, and quote before we touch anything. No jargon, no pressure, no hidden charges." },
   { icon: BadgeCheck, title: "Done properly", body: "Quality parts, torque wrenches, road tests. Every car leaves the way we'd want our own to leave." },
   { icon: Heart, title: "Local first", body: "Birmingham born and based. Most of our work comes from repeat customers and word of mouth — that's the standard we hold ourselves to." },
-  { icon: Gauge, title: "Stand behind it", body: "3-month parts & labour warranty on every job — because we're confident it won't come back." }
+  { icon: Gauge, title: "Stand behind it", body: "Fixed quotes before we start, and we only fit quality parts — because we're confident the work won't come back." }
 ];
 
 const highlights = [
   { icon: Wrench, stat: "All makes & models", label: "Petrol, diesel and hybrid" },
-  { icon: ShieldCheck, stat: "3-month warranty", label: "Every repair, every time" },
+  { icon: ShieldCheck, stat: "Fixed quotes", label: "Before work starts, every time" },
   { icon: Star, stat: "Dealer-level kit", label: "Without the dealer price" }
 ];
 
@@ -57,7 +57,7 @@ export default function AboutPage() {
               Every job starts with a proper inspection and a fixed quote. If we find something extra, we call with photos and a price before touching it. Work only ever goes ahead with your approval.
             </p>
             <p>
-              We use dealer-level diagnostic equipment covering all major makes — the same tools main dealers use, at a fraction of the price. And every repair is backed by our 3-month parts and labour warranty, because good work shouldn't need a second visit.
+              We use dealer-level diagnostic equipment covering all major makes — the same tools main dealers use, at a fraction of the price. Fixed quotes before work starts, and nothing happens without your say-so.
             </p>
           </div>
         </div>

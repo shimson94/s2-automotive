@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, Clock, ShieldCheck } from "lucide-react";
+import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 
@@ -19,9 +19,6 @@ export default function Footer() {
             />
           </div>
           <p className="text-sm text-ink-400">{site.description}</p>
-          <p className="mt-4 flex items-center gap-2 text-sm font-semibold text-brand-400">
-            <ShieldCheck size={16} /> 3-month warranty on all work
-          </p>
         </div>
 
         <div>

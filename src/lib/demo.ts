@@ -4,7 +4,7 @@ export const demoTestimonials = [
   { id: "1", customer_name: "Dan W. — Halesowen", rating: 5, body: "Brakes done same day at half the dealer quote. They showed me the worn pads before replacing anything. Proper honest garage.", service: "Brake & Pad Changes" },
   { id: "2", customer_name: "Sarah K. — Quinton", rating: 5, body: "Engine light on and two other garages guessing. S2 plugged in the scanner, found the fault in 20 minutes and fixed it next day.", service: "Diagnostics" },
   { id: "3", customer_name: "Mo A. — Birmingham", rating: 5, body: "Full service plus MOT prep on my Golf. Great communication, photos of everything they found, fair price. Will be back.", service: "Full Service" },
-  { id: "4", customer_name: "Lucy H. — Oldbury", rating: 5, body: "Clunking suspension sorted properly — new drop links and alignment. Car drives like new. The 3-month warranty gave me real peace of mind.", service: "Suspension Work" },
+  { id: "4", customer_name: "Lucy H. — Oldbury", rating: 5, body: "Clunking suspension sorted properly — new drop links and alignment. Car drives like new. Honest pricing and great communication throughout.", service: "Suspension Work" },
   { id: "5", customer_name: "James T. — Cradley Heath", rating: 4, body: "Bought a car from them too — straight talking, no pressure, and they serviced it before handover.", service: "Car Sales" }
 ];
 

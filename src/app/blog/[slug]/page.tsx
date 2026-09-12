@@ -41,7 +41,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
       <div className="card mt-12 flex flex-wrap items-center justify-between gap-4 p-6">
         <div>
           <p className="font-display font-semibold">Need a hand with this?</p>
-          <p className="text-sm text-ink-400">Book in and we'll sort it — 3-month warranty on all work.</p>
+          <p className="text-sm text-ink-400">Book in and we'll sort it — fixed quote before we touch anything.</p>
         </div>
         <Link href="/contact" className="btn-primary">Book an appointment</Link>
       </div>

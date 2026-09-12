@@ -1,7 +1,6 @@
 export const generalFaqs = [
-  { q: "Do you really give a 3-month warranty on everything?", a: "Yes — every repair and service we carry out is covered by a 3-month parts and labour warranty. If anything we've worked on gives trouble, bring it back and we'll put it right at no cost." },
-  { q: "How do prices work? Will I get a surprise bill?", a: "Never. You get a fixed quote before any work starts. If we find anything extra during the job, we call you with photos and a price — nothing is done without your say-so." },
-  { q: "Can I wait while my car is worked on?", a: "For quick jobs like oil changes and diagnostics, absolutely — grab a coffee in our waiting area. For bigger jobs we'll give you an accurate collection time, and a courtesy car may be available if you book ahead." },
+  { q: "Will I get a surprise bill?", a: "Never. You get a fixed quote before any work starts. If we find anything extra during the job, we call you with photos and a price — nothing is done without your say-so." },
+  { q: "Can I wait while my car is worked on?", a: "For quick jobs like oil changes and diagnostics, absolutely — grab a coffee in our waiting area. For bigger jobs we'll give you an accurate time to collect your car." },
   { q: "Do you work on all makes and models?", a: "Yes — petrol, diesel and hybrid, from city cars to premium marques like BMW, Audi and Mercedes. Our diagnostic equipment covers all major manufacturers." },
   { q: "How do I pay?", a: "We don't take payment through the website. Once the work's done we send a simple invoice — pay by card, bank transfer or cash at collection." },
   { q: "Where exactly are you?", a: "We're in Birmingham, minutes from Halesowen — see the map on our contact page. Easy parking right outside the workshop." }

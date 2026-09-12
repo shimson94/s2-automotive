@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { CheckCircle2, AlertTriangle, ShieldCheck, Clock, ArrowRight } from "lucide-react";
+import { CheckCircle2, AlertTriangle, Clock, ArrowRight } from "lucide-react";
 import { services, getService } from "@/lib/services";
 import ServiceIcon from "@/components/ServiceIcon";
 import FAQAccordion from "@/components/FAQAccordion";
@@ -14,7 +14,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const s = getService(params.slug);
   if (!s) return {};
-  return { title: `${s.name} — Birmingham`, description: `${s.short} From £${s.priceFrom} with a 3-month warranty at S2 Automotive, Birmingham.` };
+  return { title: `${s.name} — Birmingham`, description: `${s.short} ${s.priceOnRequest ? "Quote on request" : `From £${s.priceFrom}`} at S2 Automotive, Birmingham.` };
 }
 
 export default function ServicePage({ params }: { params: { slug: string } }) {
@@ -94,7 +94,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
                     <span className="grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-brand-500/15 text-brand-400"><ServiceIcon name={r.icon} size={18} /></span>
                     <span className="flex-1">
                       <span className="block text-sm font-semibold">{r.name}</span>
-                      <span className="text-xs text-ink-500">From £{r.priceFrom}</span>
+                      <span className="text-xs text-ink-500">{r.priceOnRequest ? "Quote on request" : `From £${r.priceFrom}`}</span>
                     </span>
                     <ArrowRight size={15} className="text-ink-500" aria-hidden />
                   </Link>
@@ -109,12 +109,14 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
           <div className="card p-6">
             <p className="text-xs uppercase tracking-wider text-ink-500">Guide price</p>
             <p className="mt-1 font-display text-3xl font-bold text-brand-400">
-              £{s.priceFrom}{s.priceTo ? <span className="text-xl text-ink-400"> – £{s.priceTo}</span> : <span className="text-base text-ink-400"> fixed</span>}
+              {s.priceOnRequest
+                ? <span className="text-2xl">Quote on request</span>
+                : <>from £{s.priceFrom}{s.priceTo && <span className="text-xl text-ink-400"> – £{s.priceTo}</span>}</>}
             </p>
             <ul className="mt-5 space-y-3 text-sm text-ink-300">
               <li className="flex gap-2"><Clock size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />{s.turnaround}</li>
-              <li className="flex gap-2"><ShieldCheck size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />3-month parts & labour warranty</li>
               <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />Fixed quote before any work starts</li>
+              <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />Quality parts on every job</li>
             </ul>
             <Link href="/contact" className="btn-primary mt-6 w-full">Book now</Link>
             <p className="mt-3 text-center text-xs text-ink-500">Get an instant estimate for your exact car on the booking page.</p>

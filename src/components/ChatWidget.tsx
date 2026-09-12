@@ -7,7 +7,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 const starter: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm the S2 Automotive assistant. Ask me about our services, pricing, the 3-month warranty, or how booking works."
+    "Hi! I'm the S2 Automotive assistant. Ask me about our services, pricing, or how booking works."
 };
 
 export default function ChatWidget() {

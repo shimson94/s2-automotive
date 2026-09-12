@@ -3,9 +3,9 @@ import { useState } from "react";
 import ImagePlaceholder from "@/components/ImagePlaceholder";
 
 const jobs = [
-  { title: "Brake disc & pad replacement", before: "Before — worn, lipped discs", after: "After — new discs & pads fitted" },
-  { title: "Suspension rebuild", before: "Before — corroded, leaking shocks", after: "After — new shocks, springs & links" },
-  { title: "Full engine bay refresh", before: "Before — neglected engine bay", after: "After — serviced & detailed" }
+  { title: "Timing belt replacement", before: "Before — worn, cracked timing belt", after: "After — new timing belt & tensioner fitted" },
+  { title: "Water pump replacement", before: "Before — leaking, corroded water pump", after: "After — new water pump fitted & system flushed" },
+  { title: "Sump replacement", before: "Before — damaged, leaking sump", after: "After — new sump fitted & sealed" }
 ];
 
 export default function BeforeAfter() {
