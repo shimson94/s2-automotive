@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
-import { posts } from "@/lib/blog";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/services", "/about", "/blog", "/faqs", "/contact"].map((p) => ({
+  const staticPages = ["", "/services", "/about", "/faqs", "/contact"].map((p) => ({
     url: `${site.url}${p}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
@@ -16,11 +15,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.8
   }));
-  const blogPages = posts.map((p) => ({
-    url: `${site.url}/blog/${p.slug}`,
-    lastModified: new Date(p.date),
-    changeFrequency: "yearly" as const,
-    priority: 0.5
-  }));
-  return [...staticPages, ...servicePages, ...blogPages];
+  return [...staticPages, ...servicePages];
 }

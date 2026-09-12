@@ -10,7 +10,6 @@ import { site } from "@/lib/site";
 const nav = [
   { href: "/services", label: "Services" },
   { href: "/about", label: "About" },
-  { href: "/blog", label: "Blog" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact", label: "Contact" }
 ];
