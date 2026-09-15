@@ -33,8 +33,7 @@ const localBusinessSchema = {
   telephone: site.phone,
   email: site.email,
   address: { "@type": "PostalAddress", streetAddress: site.address, addressLocality: "Birmingham", addressCountry: "GB" },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: site.googleRating, reviewCount: site.reviewCount },
-  openingHours: ["Mo-Fr 10:00-18:00", "Sa 10:00-16:00"],
+openingHours: ["Mo-Fr 10:00-18:00", "Sa 10:00-16:00"],
   priceRange: "££"
 };
 
