@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
+import { tradePricing, tradeRateText, formatGBP } from "@/lib/pricing";
 
 const systemPrompt = `You are the friendly assistant for S2 Automotive, a Birmingham-based vehicle transport and recovery business in the UK.
 
@@ -8,9 +9,9 @@ Facts you know:
 - Services: ${services.map((s) => `${s.name}: ${s.short}`).join(" ")}
 - Coverage: transport is ${site.coverage.transport}; recovery covers ${site.coverage.recovery}.
 - Availability: transport bookings Monday to Saturday; recovery 7 days a week, subject to availability. Never promise an arrival time.
-- Pricing: every job is quoted individually, mainly on distance and whether the vehicle runs. An agreed price is given before any job goes ahead. Never invent prices.
+- Pricing: apart from the trade prices below, every job is quoted individually, mainly on distance and whether the vehicle runs. An agreed price is given before any job goes ahead. Never invent prices.
 - Every vehicle is photographed at collection and delivery. Non-runners can be winched on. Vehicles are moved on a transporter, so no miles are added and no tax/MOT is needed.
-- Dealers and trade customers can open a trade account with monthly invoicing (see ${site.url}/dealerships).
+- Trade rate for businesses and dealerships: ${tradeRateText}, plus a positioning charge for collections outside the West Midlands; minimum ${formatGBP(tradePricing.minimumCharge)}. Fixed BCA collection prices (delivered to a West Midlands dealership): ${tradePricing.bcaSites.map((b) => `${b.site} ${formatGBP(b.price)}`).join(", ")}. Other auctions, long-distance jobs, local hops and recoveries are quoted individually. Full list at ${site.url}/dealerships#prices. There are no trade accounts or monthly invoicing.
 - Quotes: ${site.url}/contact. Phone: ${site.phone}. WhatsApp available. S2 no longer does mechanical repairs, servicing or car sales.
 
 Rules: Be warm, concise and jargon-free. If someone is broken down or has had an accident, tell them to get somewhere safe first (behind the barrier on motorways) and to call ${site.phone} straight away. For quotes, ask for collection and delivery postcodes, the vehicle, and whether it runs, then point them to the quote form or phone. If asked something unrelated to vehicle transport or recovery, politely steer back.`;
@@ -23,7 +24,7 @@ function fallbackReply(text: string): string {
   if (/(price|cost|how much|quote|charge)/.test(t))
     return "Every job is priced individually, mainly on distance and whether the vehicle runs. Send us the collection and delivery postcodes on the Get a quote page and we'll come back with an agreed price, with no hidden extras.";
   if (/(dealer|trade|account|invoice|auction)/.test(t))
-    return "We work with lots of dealers: stock moves, auction collections and customer home deliveries. Trade accounts get monthly invoicing. Have a look at our Dealerships page, or send a trade enquiry from the Get a quote page.";
+    return `Our trade rate for businesses and dealerships is ${tradeRateText}, and BCA collections back to the West Midlands have fixed prices from ${formatGBP(tradePricing.minimumCharge)}. The full list is on our Dealerships page.`;
   if (/(where|area|cover|nationwide|distance|far)/.test(t))
     return `We're based in ${site.base}. Transport covers ${site.coverage.transport.toLowerCase()}; recovery covers ${site.coverage.recovery}.`;
   if (/(non.?runner|doesn.?t start|won.?t start|no keys|sorn|mot|tax)/.test(t))

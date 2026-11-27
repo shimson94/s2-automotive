@@ -18,7 +18,7 @@ const values = [
 const highlights = [
   { icon: Truck, stat: "Nationwide", label: "Transport anywhere in mainland UK" },
   { icon: MapPin, stat: "West Midlands", label: "Breakdown & accident recovery" },
-  { icon: Building2, stat: "Trade accounts", label: "Monthly invoicing for dealers" }
+  { icon: Building2, stat: "Trade rates", label: "From £1.30 per loaded mile" }
 ];
 
 export default function AboutPage() {

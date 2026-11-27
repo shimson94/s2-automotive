@@ -9,13 +9,13 @@ type Mode = "transport" | "trade" | "recovery";
 
 const modes: { id: Mode; label: string; icon: typeof Truck }[] = [
   { id: "transport", label: "Transport quote", icon: Truck },
-  { id: "trade", label: "Trade account", icon: Building2 },
+  { id: "trade", label: "Trade / dealership", icon: Building2 },
   { id: "recovery", label: "Recovery", icon: Siren }
 ];
 
 const subjects: Record<Mode, string> = {
   transport: "New transport quote request — S2 Automotive",
-  trade: "New trade account enquiry — S2 Automotive",
+  trade: "New trade enquiry — S2 Automotive",
   recovery: "New recovery request — S2 Automotive"
 };
 

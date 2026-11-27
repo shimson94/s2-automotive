@@ -31,10 +31,10 @@ export const services: Service[] = [
       "Reliable vehicle movements for franchised and independent dealerships, car supermarkets, leasing companies and traders. Single cars or regular runs — collected on time, moved on a covered transporter, and delivered with a photo condition report at both ends.",
     idealFor: ["Moving stock between branches", "Dealer-to-dealer sales and swaps", "Prep centre, bodyshop and smart repair runs", "Leasing and fleet movements"],
     process: ["Send the job — collection, delivery and vehicle details", "Agreed price and collection slot confirmed", "Vehicle photographed and loaded at collection", "Delivered and signed off, with photos sent to you"],
-    included: ["Photo condition report at collection & delivery", "Goods-in-transit cover while it's with us", "Updates by phone, text or WhatsApp", "Monthly invoicing for trade accounts"],
+    included: ["Photo condition report at collection & delivery", "Goods-in-transit cover while it's with us", "Updates by phone, text or WhatsApp", "Trade rate from £1.30 per loaded mile"],
     faqs: [
       { q: "Do you move vehicles on a trailer or drive them?", a: "Vehicles are moved on our transporter, so no miles are added and there's no wear on the car." },
-      { q: "Can you do regular runs?", a: "Yes. Plenty of our work is repeat runs for the same dealers. Set up a trade account and we'll invoice monthly." }
+      { q: "Can you do regular runs?", a: "Yes. Plenty of our work is repeat runs for the same dealers, all at our trade rate. Get in touch with your schedule and we'll plan around it." }
     ],
     related: ["auction-collections", "customer-deliveries"]
   },
@@ -51,6 +51,7 @@ export const services: Service[] = [
     included: ["Gate release handled for you", "Condition photos at collection", "Non-runners winched on", "Same or next-day collection where possible"],
     faqs: [
       { q: "Which auctions do you collect from?", a: "All the major UK auction sites, plus independent auctions. Tell us where the car is and we'll quote." },
+      { q: "How much is an auction collection?", a: "We have fixed prices from BCA sites to West Midlands dealerships, from £50. See the trade prices on our Dealerships page. Other auctions and destinations are quoted individually." },
       { q: "What if the car doesn't start?", a: "Not a problem. Our transporter has a winch, so non-runners can be loaded safely." }
     ],
     related: ["dealer-transport", "non-runner-transport"]

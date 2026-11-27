@@ -49,7 +49,7 @@ export default function HomePage() {
               {[
                 ["UK-wide", "Transport coverage"],
                 ["Photos", "At every handover"],
-                ["Trade", "Accounts available"]
+                ["£1.30", "Per loaded mile, trade"]
               ].map(([stat, label]) => (
                 <div key={label} className="glass p-4 text-center">
                   <dt className="sr-only">{label}</dt>
@@ -75,9 +75,9 @@ export default function HomePage() {
             </span>
             <h2 className="font-display text-2xl font-semibold">For dealerships & trade</h2>
             <p className="mt-2 text-ink-400">
-              Stock moves, auction collections and customer home deliveries, with trade accounts and monthly invoicing.
+              Stock moves, auction collections and customer home deliveries. Trade rates from £1.30 per loaded mile, with fixed BCA collection prices.
             </p>
-            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-400">Trade services <ArrowRight size={15} aria-hidden /></span>
+            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-400">Trade prices & services <ArrowRight size={15} aria-hidden /></span>
           </Link>
           <a href={site.phoneHref} className="card card-hover group p-8">
             <span className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400 transition-colors group-hover:bg-brand-500 group-hover:text-ink-950">

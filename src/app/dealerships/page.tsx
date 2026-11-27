@@ -1,21 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Camera, FileText, Repeat, Clock, Phone, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Camera, PoundSterling, Gavel, Clock, Phone, CheckCircle2, Info } from "lucide-react";
 import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 import { tradeFaqs } from "@/lib/faqs";
+import { tradePricing, tradeRateText, formatGBP } from "@/lib/pricing";
 import ServiceIcon from "@/components/ServiceIcon";
 import FAQAccordion from "@/components/FAQAccordion";
 
 export const metadata: Metadata = {
   title: "Vehicle Transport for Dealerships",
   description:
-    "Trade vehicle transport for UK dealerships: stock moves, auction collections and customer home deliveries. Trade accounts, monthly invoicing and photo condition reports. Birmingham-based, nationwide."
+    "Trade vehicle transport for UK dealerships: stock moves, auction collections and customer home deliveries. Trade rates from £1.30 per loaded mile, fixed BCA collection prices and photo condition reports. Birmingham-based, nationwide."
 };
 
 const benefits = [
-  { icon: Repeat, title: "Trade accounts", body: "Consistent pricing for regular work, with no re-quoting the same run every week." },
-  { icon: FileText, title: "Monthly invoicing", body: "One clear invoice a month, with every job referenced by reg." },
+  { icon: PoundSterling, title: "Trade rates", body: `Businesses and dealerships pay our trade rate: ${tradeRateText}.` },
+  { icon: Gavel, title: "Fixed BCA prices", body: "Set prices from BCA sites to the West Midlands, so you know the cost before you bid." },
   { icon: Camera, title: "Proof at both ends", body: "Collection and delivery photos on every job, plus signed delivery notes for customer handovers." },
   { icon: Clock, title: "Same & next day", body: "Next-day is the norm and same-day is often possible. We'll always tell you honestly." }
 ];
@@ -30,9 +31,52 @@ export default function DealershipsPage() {
         We move stock for franchised and independent dealers, car supermarkets and traders. Collections are on time, every car is photographed, and your customers get a proper handover.
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/contact?type=trade" className="btn-primary">Open a trade account <ArrowRight size={16} /></Link>
+        <Link href="/contact?type=trade" className="btn-primary">Get a trade quote <ArrowRight size={16} /></Link>
         <a href={site.phoneHref} className="btn-secondary"><Phone size={16} /> {site.phone}</a>
       </div>
+
+      <section id="prices" className="mt-16 scroll-mt-36" aria-labelledby="prices-h">
+        <h2 id="prices-h" className="section-title">Trade prices</h2>
+        <p className="mt-3 max-w-2xl text-ink-400">
+          Our trade rate for businesses and dealerships is <strong className="text-white">{tradeRateText}</strong>. For BCA purchases coming back to the Midlands, use the fixed prices below.
+        </p>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_340px]">
+          <div className="card overflow-hidden">
+            <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
+              <h3 className="font-display font-semibold">BCA collections</h3>
+              <span className="text-xs text-ink-500">Delivered to a West Midlands dealership</span>
+            </div>
+            <table className="w-full text-sm">
+              <caption className="sr-only">Fixed prices for collection from BCA sites, delivered to a West Midlands dealership</caption>
+              <thead>
+                <tr className="text-left text-xs uppercase tracking-wider text-ink-500">
+                  <th scope="col" className="px-6 py-3 font-semibold">BCA site</th>
+                  <th scope="col" className="px-6 py-3 text-right font-semibold">Price</th>
+                </tr>
+              </thead>
+              <tbody>
+                {tradePricing.bcaSites.map((b) => (
+                  <tr key={b.site} className="border-t border-white/5">
+                    <th scope="row" className="px-6 py-2.5 text-left font-medium text-ink-200">{b.site}</th>
+                    <td className="px-6 py-2.5 text-right font-semibold tabular-nums text-brand-400">{formatGBP(b.price)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <aside className="card space-y-4 self-start p-6 text-sm text-ink-300">
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink-500"><Info size={14} aria-hidden /> How pricing works</p>
+            <ul className="space-y-3">
+              <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />BCA prices cover collection from the site and delivery to a West Midlands dealership.</li>
+              <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />Other trade jobs are charged at {tradeRateText}, plus a positioning charge for collections outside the West Midlands.</li>
+              <li className="flex gap-2"><CheckCircle2 size={16} className="mt-0.5 shrink-0 text-brand-500" aria-hidden />Minimum charge {formatGBP(tradePricing.minimumCharge)}. Long-distance jobs, local hops and recoveries are quoted individually.</li>
+            </ul>
+            <Link href="/contact?type=trade" className="btn-primary w-full">Get a trade quote</Link>
+          </aside>
+        </div>
+      </section>
 
       <section className="mt-16" aria-labelledby="trade-services-h">
         <h2 id="trade-services-h" className="section-title mb-8">Trade services</h2>

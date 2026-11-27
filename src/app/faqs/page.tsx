@@ -4,7 +4,7 @@ import { generalFaqs, tradeFaqs, recoveryFaqs } from "@/lib/faqs";
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: "Answers to common questions about S2 Automotive vehicle transport, trade accounts for dealerships, and breakdown and accident recovery."
+  description: "Answers to common questions about S2 Automotive vehicle transport, trade prices for dealerships, and breakdown and accident recovery."
 };
 
 const sections = [
