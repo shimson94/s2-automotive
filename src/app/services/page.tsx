@@ -2,17 +2,17 @@ import type { Metadata } from "next";
 import ServicesExplorer from "@/components/ServicesExplorer";
 
 export const metadata: Metadata = {
-  title: "Services & Pricing",
-  description: "Oil changes, brakes, full servicing, dealer-level diagnostics, suspension and general repairs in Birmingham — transparent prices and fixed quotes."
+  title: "Transport & Recovery Services",
+  description: "Dealer and trade vehicle transport, auction collections, customer home deliveries, breakdown and accident recovery, and non-runner transport. Birmingham-based, nationwide."
 };
 
 export default function ServicesPage() {
   return (
     <div className="container-s2 py-12 lg:py-16">
       <p className="eyebrow">Services</p>
-      <h1 className="section-title">Services & pricing</h1>
+      <h1 className="section-title">Transport & recovery services</h1>
       <p className="mt-3 max-w-2xl text-ink-400">
-        Transparent guide prices and fixed quotes before work starts. Use the filters to find what you need.
+        Every job is priced individually, based mainly on distance and whether the vehicle runs. You get an agreed price before we set off.
       </p>
       <div className="mt-10">
         <ServicesExplorer />

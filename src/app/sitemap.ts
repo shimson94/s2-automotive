@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 import { services } from "@/lib/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/services", "/about", "/faqs", "/contact"].map((p) => ({
+  const staticPages = ["", "/services", "/dealerships", "/about", "/faqs", "/contact"].map((p) => ({
     url: `${site.url}${p}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

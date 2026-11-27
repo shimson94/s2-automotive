@@ -1,41 +1,36 @@
 import type { Metadata } from "next";
-import { BadgeCheck, Heart, Handshake, Gauge, ShieldCheck, Wrench, Star } from "lucide-react";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
+import Link from "next/link";
+import { Handshake, Camera, Clock, MessageSquareText, Truck, MapPin, Building2, ArrowRight } from "lucide-react";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: "S2 Automotive is a Birmingham independent garage built on honest work, quality parts and straight-talking service — fixed quotes, transparent pricing."
+  description: "S2 Automotive is a Birmingham-based vehicle transport and recovery business working with dealerships, traders and private customers across the UK."
 };
 
 const values = [
-  { icon: Handshake, title: "Straight talking", body: "We explain the fault, show you the part, and quote before we touch anything. No jargon, no pressure, no hidden charges." },
-  { icon: BadgeCheck, title: "Done properly", body: "Quality parts, torque wrenches, road tests. Every car leaves the way we'd want our own to leave." },
-  { icon: Heart, title: "Local first", body: "Birmingham born and based. Most of our work comes from repeat customers and word of mouth — that's the standard we hold ourselves to." },
-  { icon: Gauge, title: "Stand behind it", body: "Fixed quotes before we start, and we only fit quality parts — because we're confident the work won't come back." }
+  { icon: Clock, title: "Turn up when we say", body: "In the motor trade a missed collection costs a sale. We give realistic times and keep to them." },
+  { icon: Camera, title: "Treat it like our own", body: "Every vehicle is photographed, loaded carefully and secured properly. It arrives the way it left." },
+  { icon: MessageSquareText, title: "Keep you posted", body: "You'll know when it's collected and when it's delivered, without having to chase." },
+  { icon: Handshake, title: "Straight pricing", body: "One agreed price before we set off. No fuel surcharges or waiting-time surprises." }
 ];
 
 const highlights = [
-  { icon: Wrench, stat: "All makes & models", label: "Petrol, diesel and hybrid" },
-  { icon: ShieldCheck, stat: "Fixed quotes", label: "Before work starts, every time" },
-  { icon: Star, stat: "Dealer-level kit", label: "Without the dealer price" }
+  { icon: Truck, stat: "Nationwide", label: "Transport anywhere in mainland UK" },
+  { icon: MapPin, stat: "West Midlands", label: "Breakdown & accident recovery" },
+  { icon: Building2, stat: "Trade accounts", label: "Monthly invoicing for dealers" }
 ];
 
 export default function AboutPage() {
   return (
     <div className="container-s2 py-12 lg:py-16">
       <p className="eyebrow">About S2</p>
-      <h1 className="section-title">An independent garage that does things properly</h1>
+      <h1 className="section-title max-w-3xl">Built in the motor trade, for the motor trade</h1>
       <p className="mt-4 max-w-2xl text-lg text-ink-400">
-        S2 Automotive is a Birmingham-based independent garage offering servicing, diagnostics, repairs and quality used cars. Built on one idea: treat every customer's car like your own.
+        S2 Automotive is a Birmingham-based vehicle transport and recovery business. We move cars for dealerships and traders across the UK and recover vehicles across the West Midlands.
       </p>
 
-      <div className="mt-10 grid gap-4 sm:grid-cols-2">
-        <ImagePlaceholder label="Workshop photo" ratio="aspect-[4/3]" />
-        <ImagePlaceholder label="Diagnostic equipment in use" ratio="aspect-[4/3]" />
-      </div>
-
-      {/* Highlights */}
-      <div className="mt-14 grid gap-5 sm:grid-cols-3">
+      <div className="mt-12 grid gap-5 sm:grid-cols-3">
         {highlights.map((h) => (
           <div key={h.stat} className="card p-6 text-center">
             <h.icon size={24} className="mx-auto mb-3 text-brand-500" aria-hidden />
@@ -45,28 +40,23 @@ export default function AboutPage() {
         ))}
       </div>
 
-      {/* Story */}
-      <section className="mt-16 grid gap-10 lg:grid-cols-2 lg:items-center" aria-labelledby="story-h">
-        <div>
-          <h2 id="story-h" className="section-title mb-5">Why S2 Automotive?</h2>
-          <div className="space-y-4 text-ink-400">
-            <p>
-              Too many garages treat customers as a number — vague quotes, surprise add-ons, and a car handed back with faults that weren't mentioned. S2 Automotive was opened to do the opposite.
-            </p>
-            <p>
-              Every job starts with a proper inspection and a fixed quote. If we find something extra, we call with photos and a price before touching it. Work only ever goes ahead with your approval.
-            </p>
-            <p>
-              We use dealer-level diagnostic equipment covering all major makes — the same tools main dealers use, at a fraction of the price. Fixed quotes before work starts, and nothing happens without your say-so.
-            </p>
-          </div>
+      <section className="mt-16 max-w-3xl" aria-labelledby="story-h">
+        <h2 id="story-h" className="section-title mb-5">Our story</h2>
+        <div className="space-y-4 text-ink-400">
+          <p>
+            S2 Automotive started out as an independent garage and small dealership in Birmingham. Years of buying, selling and fixing cars showed us how much the trade relies on good transport, and how often it lets dealers down: missed collections, no updates, and damage nobody will own.
+          </p>
+          <p>
+            So we made transport and recovery the whole business. Because we've been on the dealer side, we know what matters: the car turns up when the customer expects it, it's in the condition it left in, and there's a photo to prove it.
+          </p>
+          <p>
+            Today we work with franchised and independent dealers, traders and private customers. We move stock across the country and help drivers across the West Midlands when they break down.
+          </p>
         </div>
-        <ImagePlaceholder label="Garage owner working on a vehicle" ratio="aspect-[4/3]" />
       </section>
 
-      {/* Values */}
       <section className="mt-16" aria-labelledby="values-h">
-        <h2 id="values-h" className="section-title mb-8">What we stand for</h2>
+        <h2 id="values-h" className="section-title mb-8">How we work</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v) => (
             <div key={v.title} className="card p-6">
@@ -77,6 +67,11 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+
+      <div className="mt-16 flex flex-wrap gap-3">
+        <Link href="/contact" className="btn-primary">Get a quote <ArrowRight size={16} /></Link>
+        <a href={site.phoneHref} className="btn-secondary">Call {site.phone}</a>
+      </div>
     </div>
   );
 }

@@ -1,15 +1,20 @@
 export const generalFaqs = [
-  { q: "Will I get a surprise bill?", a: "Never. You get a fixed quote before any work starts. If we find anything extra during the job, we call you with photos and a price — nothing is done without your say-so." },
-  { q: "Can I wait while my car is worked on?", a: "For quick jobs like oil changes and diagnostics, absolutely — grab a coffee in our waiting area. For bigger jobs we'll give you an accurate time to collect your car." },
-  { q: "Do you work on all makes and models?", a: "Yes — petrol, diesel and hybrid, from city cars to premium marques like BMW, Audi and Mercedes. Our diagnostic equipment covers all major manufacturers." },
-  { q: "How do I pay?", a: "We don't take payment through the website. Once the work's done we send a simple invoice — pay by card, bank transfer or cash at collection." },
-  { q: "Where exactly are you?", a: "We're in Birmingham, minutes from Halesowen — see the map on our contact page. Easy parking right outside the workshop." }
+  { q: "How much does it cost?", a: "Every job is priced individually, mainly on distance and whether the vehicle runs. You'll always get an agreed price before we set off, with no hidden extras." },
+  { q: "Is my vehicle covered while you're moving it?", a: "Yes. Vehicles are covered while in our care, and we photograph every vehicle at collection and delivery so there's a clear record of its condition." },
+  { q: "What areas do you cover?", a: "Transport is nationwide, anywhere in mainland UK. Recovery covers Birmingham and the West Midlands. Further afield? Call and ask." },
+  { q: "Can you move non-runners?", a: "Yes. Our transporter has a winch, so cars that don't start, have no keys or have flat batteries can be loaded safely." },
+  { q: "How do I pay?", a: "Private customers can pay by card, bank transfer or cash. Dealers and trade customers can open an account and pay on monthly invoice." }
 ];
 
-export const troubleshooting = [
-  { q: "My engine management light is on — can I keep driving?", a: "If the light is solid amber, drive gently and book a diagnostic soon. If it's flashing, or red, stop as soon as it's safe and call us — continuing can cause expensive damage." },
-  { q: "My car knocks over speed bumps", a: "Usually a worn drop link, bush or top mount — cheap to fix if caught early, expensive if left. Book a suspension check and we'll show you exactly what's worn." },
-  { q: "My brakes are squealing", a: "Often the pad wear indicator telling you pads are low. Grinding means metal-on-metal — stop driving and call us. Either way, a free brake check will give you a straight answer." },
-  { q: "My car struggles to start in the morning", a: "Commonly a tired battery, worn glow plugs (diesel) or a fuel delivery issue. A quick diagnostic will pinpoint it before it leaves you stranded." },
-  { q: "There's a puddle under my car", a: "Check the colour: black/brown is engine oil, orange/pink/green is coolant, clear is usually just aircon condensation (harmless). For oil or coolant, book in promptly." }
+export const tradeFaqs = [
+  { q: "Do you offer trade accounts?", a: "Yes. Regular customers get a trade account with consistent pricing and monthly invoicing. Get in touch to set one up." },
+  { q: "How much notice do you need?", a: "Next-day is usually fine, and same-day is often possible. For regular runs, send us your schedule and we'll plan around it." },
+  { q: "Do you provide proof of delivery?", a: "Every job comes with collection and delivery photos, plus a signed delivery note for customer handovers." },
+  { q: "Can you collect from auctions?", a: "Yes, from all the major UK auction sites. Send us the release details and we'll handle the gate paperwork." }
+];
+
+export const recoveryFaqs = [
+  { q: "I've broken down. What should I do?", a: "If you're on a motorway or a busy road, get yourself and passengers to a safe place behind the barrier first. Then call us with your location and we'll give you a price and an arrival estimate." },
+  { q: "When are you available?", a: "We take recovery calls 7 days a week, subject to availability. Call us and we'll tell you straight away if we can get to you." },
+  { q: "Where can you take my car?", a: "Anywhere you like: your home, your garage, a bodyshop or storage." }
 ];

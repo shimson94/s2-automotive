@@ -1,15 +1,15 @@
-import { Droplets, Disc3, ClipboardCheck, ScanLine, Waves, Wrench, type LucideIcon } from "lucide-react";
+import { Truck, Gavel, KeyRound, Siren, CarFront, Wrench, type LucideIcon } from "lucide-react";
 
 const icons: Record<string, LucideIcon> = {
-  droplets: Droplets,
-  disc: Disc3,
-  clipboard: ClipboardCheck,
-  scan: ScanLine,
-  waves: Waves,
+  truck: Truck,
+  gavel: Gavel,
+  key: KeyRound,
+  siren: Siren,
+  car: CarFront,
   wrench: Wrench
 };
 
 export default function ServiceIcon({ name, size = 24, className }: { name: string; size?: number; className?: string }) {
-  const Icon = icons[name] ?? Wrench;
+  const Icon = icons[name] ?? Truck;
   return <Icon size={size} className={className} aria-hidden />;
 }

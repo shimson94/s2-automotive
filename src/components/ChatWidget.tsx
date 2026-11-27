@@ -7,7 +7,7 @@ type Msg = { role: "user" | "assistant"; content: string };
 const starter: Msg = {
   role: "assistant",
   content:
-    "Hi! I'm the S2 Automotive assistant. Ask me about our services, pricing, or how booking works."
+    "Hi! I'm the S2 Automotive assistant. Ask me about vehicle transport, trade accounts or recovery."
 };
 
 export default function ChatWidget() {
@@ -37,7 +37,7 @@ export default function ChatWidget() {
       const data = await res.json();
       setMsgs([...next, { role: "assistant", content: data.reply || "Sorry, something went wrong — please call us instead." }]);
     } catch {
-      setMsgs([...next, { role: "assistant", content: "I couldn't connect just now. Please try again, or call the workshop directly." }]);
+      setMsgs([...next, { role: "assistant", content: "I couldn't connect just now. Please try again, or give us a call." }]);
     } finally {
       setBusy(false);
     }
@@ -94,7 +94,7 @@ export default function ChatWidget() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask about services, prices…"
+              placeholder="Ask about transport, recovery…"
               aria-label="Message"
               className="input py-2.5"
             />

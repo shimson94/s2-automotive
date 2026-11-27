@@ -13,7 +13,7 @@ const sora = Sora({ subsets: ["latin"], variable: "--font-sora" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — Mechanics & Car Sales, Birmingham`, template: `%s | ${site.name}` },
+  title: { default: `${site.name} — Vehicle Transport & Recovery, Birmingham`, template: `%s | ${site.name}` },
   description: site.description,
   openGraph: {
     title: site.name,
@@ -27,14 +27,18 @@ export const metadata: Metadata = {
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": "AutoRepair",
+  "@type": "AutomotiveBusiness",
   name: site.name,
   description: site.description,
+  url: site.url,
   telephone: site.phone,
   email: site.email,
-  address: { "@type": "PostalAddress", streetAddress: site.address, addressLocality: "Birmingham", addressCountry: "GB" },
-openingHours: ["Mo-Fr 10:00-18:00", "Sa 10:00-16:00"],
-  priceRange: "££"
+  address: { "@type": "PostalAddress", addressLocality: "Birmingham", addressRegion: "West Midlands", addressCountry: "GB" },
+  areaServed: [
+    { "@type": "Country", name: "United Kingdom" },
+    { "@type": "AdministrativeArea", name: "West Midlands" }
+  ],
+  knowsAbout: ["Vehicle transport", "Car transportation", "Auction collections", "Breakdown recovery", "Accident recovery"]
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

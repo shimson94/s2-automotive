@@ -9,6 +9,7 @@ import { site } from "@/lib/site";
 
 const nav = [
   { href: "/services", label: "Services" },
+  { href: "/dealerships", label: "Dealerships" },
   { href: "/about", label: "About" },
   { href: "/faqs", label: "FAQs" },
   { href: "/contact", label: "Contact" }
@@ -65,7 +66,7 @@ export default function Header() {
           <a href={site.phoneHref} className="btn-secondary">
             <Phone size={16} /> {site.phone}
           </a>
-          <Link href="/contact" className="btn-primary">Enquire</Link>
+          <Link href="/contact" className="btn-primary">Get a quote</Link>
         </div>
 
         <div className="flex items-center gap-2 lg:hidden">
@@ -91,7 +92,7 @@ export default function Header() {
             ))}
             <div className="mt-2 flex gap-2 px-3">
               <a href={site.phoneHref} className="btn-secondary flex-1"><Phone size={16} /> Call</a>
-              <Link href="/contact" className="btn-primary flex-1">Enquire</Link>
+              <Link href="/contact" className="btn-primary flex-1">Get a quote</Link>
             </div>
           </nav>
         </div>

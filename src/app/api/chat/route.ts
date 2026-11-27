@@ -2,35 +2,39 @@ import { NextResponse } from "next/server";
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
 
-const systemPrompt = `You are the friendly assistant for S2 Automotive, an independent mechanics & car sales business in Birmingham, UK (serving Halesowen and the Black Country).
+const systemPrompt = `You are the friendly assistant for S2 Automotive, a Birmingham-based vehicle transport and recovery business in the UK.
 
 Facts you know:
-- Services & guide prices: ${services.map((s) => s.priceOnRequest ? `${s.name} — quote on request (${s.turnaround})` : `${s.name} from £${s.priceFrom} (${s.turnaround})`).join("; ")}.
-- Diagnostics use top-of-the-range, dealer-level computer scanners; the diagnostic fee is deducted if S2 does the repair.
-- Bookings are made at ${site.url}/booking — no payment online, invoice sent after the work.
-- Phone: ${site.phone}. Address: ${site.address}. Hours: Mon–Fri 10:00–18:00, Sat 10:00–16:00, closed Sunday.
-- Fixed quotes before work starts; extra work only with customer approval (with photos).
+- Services: ${services.map((s) => `${s.name}: ${s.short}`).join(" ")}
+- Coverage: transport is ${site.coverage.transport}; recovery covers ${site.coverage.recovery}.
+- Availability: transport bookings Monday to Saturday; recovery 7 days a week, subject to availability. Never promise an arrival time.
+- Pricing: every job is quoted individually, mainly on distance and whether the vehicle runs. An agreed price is given before any job goes ahead. Never invent prices.
+- Every vehicle is photographed at collection and delivery. Non-runners can be winched on. Vehicles are moved on a transporter, so no miles are added and no tax/MOT is needed.
+- Dealers and trade customers can open a trade account with monthly invoicing (see ${site.url}/dealerships).
+- Quotes: ${site.url}/contact. Phone: ${site.phone}. WhatsApp available. S2 no longer does mechanical repairs, servicing or car sales.
 
-Rules: Be warm, concise and jargon-free. For anything safety-critical (flashing engine light, grinding brakes, steering issues) advise stopping driving and calling the workshop. Never invent exact prices for specific cars — give the guide range and suggest booking a free inspection or diagnostic. If asked something unrelated to cars or the business, politely steer back.`;
+Rules: Be warm, concise and jargon-free. If someone is broken down or has had an accident, tell them to get somewhere safe first (behind the barrier on motorways) and to call ${site.phone} straight away. For quotes, ask for collection and delivery postcodes, the vehicle, and whether it runs, then point them to the quote form or phone. If asked something unrelated to vehicle transport or recovery, politely steer back.`;
 
 // Simple keyword fallback used when no ANTHROPIC_API_KEY is configured.
 function fallbackReply(text: string): string {
   const t = text.toLowerCase();
-  if (/(price|cost|how much|quote)/.test(t))
-    return `Guide prices: ${services.map((s) => `${s.name} from £${s.priceFrom}`).join(", ")}. For a fixed quote, use the instant estimate on our booking page — or call ${site.phone}.`;
-  if (/(book|appointment|slot)/.test(t))
-    return "Booking is easy: go to the Booking page, enter your reg (we'll auto-fill your car's details), pick a service and a time slot. No payment online — you'll get an invoice when the work's done.";
-  if (/(diagnos|engine light|warning light|scanner)/.test(t))
-    return "Our diagnostics use dealer-level computer scanners covering all major makes. A full scan starts from £20 — refunded off the bill if we do the repair. If the light is flashing or red, stop driving and call us.";
-  if (/(brake|squeal|grind)/.test(t))
-    return "Squealing usually means pads are low; grinding means metal-on-metal — stop driving and call us. Brake checks are free, and brake & pad changes start from £50 fitted.";
-  if (/(suspension|knock|clunk|bump)/.test(t))
-    return "A knock over bumps is usually a drop link, bush or top mount — inexpensive if caught early. Book an inspection and we'll quote you before touching anything.";
-  if (/(hour|open|time)/.test(t))
-    return "We're open Mon–Fri 10am–6pm, Saturday 10am–4pm, closed Sunday. Same-day slots are usually available on weekdays.";
-  if (/(where|address|location|find)/.test(t))
-    return `You'll find us at ${site.address} — easy parking right outside. Map and directions are on the Contact page.`;
-  return `Happy to help! I can answer questions about our services, guide prices, or how booking works. For anything specific to your car, call us on ${site.phone} or book a free inspection.`;
+  if (/(broken|breakdown|break down|accident|crash|stuck|stranded|recover)/.test(t))
+    return `Sorry to hear that. Get yourself somewhere safe first, behind the barrier if you're on a motorway. Then call us on ${site.phone} with your location and we'll give you a price and let you know if we can get to you.`;
+  if (/(price|cost|how much|quote|charge)/.test(t))
+    return "Every job is priced individually, mainly on distance and whether the vehicle runs. Send us the collection and delivery postcodes on the Get a quote page and we'll come back with an agreed price, with no hidden extras.";
+  if (/(dealer|trade|account|invoice|auction)/.test(t))
+    return "We work with lots of dealers: stock moves, auction collections and customer home deliveries. Trade accounts get monthly invoicing. Have a look at our Dealerships page, or send a trade enquiry from the Get a quote page.";
+  if (/(where|area|cover|nationwide|distance|far)/.test(t))
+    return `We're based in ${site.base}. Transport covers ${site.coverage.transport.toLowerCase()}; recovery covers ${site.coverage.recovery}.`;
+  if (/(non.?runner|doesn.?t start|won.?t start|no keys|sorn|mot|tax)/.test(t))
+    return "No problem. Our transporter has a winch, so non-runners can be loaded safely, and because the car's on the transporter it doesn't need tax or an MOT to be moved.";
+  if (/(hour|open|time|when|available)/.test(t))
+    return `Transport bookings run Monday to Saturday. Recovery is 7 days a week, subject to availability. Call ${site.phone} to check.`;
+  if (/(insur|damage|cover)/.test(t))
+    return "Vehicles are covered while in our care, and we photograph every vehicle at collection and delivery so there's a clear record of its condition.";
+  if (/(repair|service|mot test|mechanic|garage|for sale|buy a car)/.test(t))
+    return "We've moved on from repairs and car sales. S2 now specialises in vehicle transport and recovery. If your car needs getting to a garage, though, we can take it there!";
+  return `Happy to help! Ask me about vehicle transport, auction collections, home deliveries or recovery. For a price, use the Get a quote page or call ${site.phone}.`;
 }
 
 export async function POST(req: Request) {

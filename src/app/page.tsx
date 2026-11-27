@@ -1,92 +1,103 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import {
-  Phone, CalendarCheck, Star, ShieldCheck, Award,
-  PoundSterling, Zap, ArrowRight, MapPin, Clock, Sparkles
+  Phone, ArrowRight, Building2, Siren, Camera, ShieldCheck, MessageSquareText,
+  Clock, MapPin, Truck, ClipboardCheck, PackageCheck, Route
 } from "lucide-react";
 import { site } from "@/lib/site";
-import { services } from "@/lib/services";
-import { getGooglePlaceData } from "@/lib/google-places";
+import { services, audienceLabels } from "@/lib/services";
 import { generalFaqs } from "@/lib/faqs";
 import ServiceIcon from "@/components/ServiceIcon";
-import ImagePlaceholder from "@/components/ImagePlaceholder";
-import Testimonials from "@/components/home/Testimonials";
-import BeforeAfter from "@/components/home/BeforeAfter";
 import FAQAccordion from "@/components/FAQAccordion";
+import QuickQuote from "@/components/QuickQuote";
 
 const whyUs = [
-  { icon: PoundSterling, title: "Transparent pricing", body: "Fixed quotes before work starts. Extra work only ever with your approval — with photos." },
-  { icon: Zap, title: "Same-day options", body: "Diagnostics, oil changes and most brake jobs turned around the same day." },
-  { icon: ShieldCheck, title: "Dealer-level diagnostics", body: "Top-of-the-range computer scanners covering all major makes — without the dealer price." }
+  { icon: Camera, title: "Photographed every time", body: "Condition photos at collection and delivery, sent to you, so there's never a question about what happened in transit." },
+  { icon: ShieldCheck, title: "Covered in transit", body: "Your vehicle is covered while it's in our care, from the moment it's loaded until it's signed for." },
+  { icon: MessageSquareText, title: "You're kept in the loop", body: "Updates by phone, text or WhatsApp. No chasing, no wondering where the car is." },
+  { icon: Clock, title: "On time, as agreed", body: "We give you a realistic collection and delivery time, then we stick to it." }
 ];
 
-export default async function HomePage() {
-  const { rating: liveRating } = await getGooglePlaceData();
-  const googleRating = liveRating ?? site.googleRating;
+const steps = [
+  { icon: Route, title: "Send the job", body: "Collection and delivery postcodes, the vehicle, and when you need it." },
+  { icon: ClipboardCheck, title: "Agree the price", body: "You get a clear price upfront. No fuel surcharges or surprise extras." },
+  { icon: Truck, title: "Collected & moved", body: "Photographed, loaded and moved on our transporter. No miles added." },
+  { icon: PackageCheck, title: "Delivered & signed", body: "Handed over, signed for, and delivery photos sent to you." }
+];
+
+export default function HomePage() {
   return (
     <>
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(249,115,22,.15),transparent_50%)]" aria-hidden />
-        <div className="container-s2 grid items-center gap-12 py-16 lg:grid-cols-2 lg:py-24">
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(168,85,247,.18),transparent_55%)]" aria-hidden />
+        <div className="container-s2 grid items-center gap-12 py-16 lg:grid-cols-[1.2fr_1fr] lg:py-24">
           <div className="animate-fade-up">
-            <p className="eyebrow"><Sparkles size={12} className="mr-1 inline" aria-hidden />Birmingham's independent garage</p>
+            <p className="eyebrow"><Truck size={12} className="mr-1 inline" aria-hidden />Vehicle transport & recovery</p>
             <h1 className="font-display text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-              Honest repairs.<br />
-              <span className="text-brand-500">Dealer-level</span> diagnostics.
+              Your vehicles moved,<br />
+              <span className="text-brand-500">on time</span> and in one piece.
             </h1>
-            <p className="mt-5 max-w-lg text-lg text-ink-400">
-              Independent mechanics & car sales you can trust. Servicing, brakes, suspension and diagnostics — transparent prices, fixed quotes.
+            <p className="mt-5 max-w-xl text-lg text-ink-400">
+              Birmingham-based car transport for dealerships and the trade, available nationwide. Plus breakdown and accident recovery across the West Midlands.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-primary text-base"><CalendarCheck size={18} /> Enquire Now</Link>
-              <a href={site.phoneHref} className="btn-secondary text-base"><Phone size={18} /> Call Now</a>
+              <Link href="/contact?type=transport" className="btn-primary text-base">Get a quote <ArrowRight size={18} /></Link>
+              <a href={site.phoneHref} className="btn-secondary text-base"><Phone size={18} /> Need a recovery? Call now</a>
             </div>
-            <p className="mt-4 text-sm text-ink-500">
-              Broken down or urgent? Call us — same-day slots most weekdays.
-            </p>
 
-            {/* Trust badges */}
             <dl className="mt-10 grid grid-cols-3 gap-4">
-              <div className="glass p-4 text-center">
-                <dt className="sr-only">Google rating</dt>
-                <dd className="flex items-center justify-center gap-1 font-display text-2xl font-bold">
-                  {googleRating}<Star size={16} className="fill-brand-400 text-brand-400" aria-hidden />
-                </dd>
-                <dd className="mt-1 text-xs text-ink-400">Google rating</dd>
-              </div>
-              <div className="glass p-4 text-center">
-                <dt className="sr-only">Experience</dt>
-                <dd className="font-display text-2xl font-bold">{site.yearsInBusiness}+</dd>
-                <dd className="mt-1 text-xs text-ink-400">Years in business</dd>
-              </div>
-              <div className="glass p-4 text-center">
-                <dt className="sr-only">Fixed quotes</dt>
-                <dd className="font-display text-2xl font-bold">Fixed</dd>
-                <dd className="mt-1 text-xs text-ink-400">Quotes before we start</dd>
-              </div>
+              {[
+                ["UK-wide", "Transport coverage"],
+                ["Photos", "At every handover"],
+                ["Trade", "Accounts available"]
+              ].map(([stat, label]) => (
+                <div key={label} className="glass p-4 text-center">
+                  <dt className="sr-only">{label}</dt>
+                  <dd className="font-display text-xl font-bold sm:text-2xl">{stat}</dd>
+                  <dd className="mt-1 text-xs text-ink-400">{label}</dd>
+                </div>
+              ))}
             </dl>
           </div>
 
-          <div className="relative animate-fade-up" style={{ animationDelay: ".15s" }}>
-            <ImagePlaceholder label="Workshop hero photo — replace with your best shot of the workshop floor" ratio="aspect-[4/3]" />
-            <div className="glass absolute bottom-4 left-5 right-5 flex items-center gap-3 p-4">
-              <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-brand-500/20 text-brand-400"><ShieldCheck size={20} aria-hidden /></span>
-              <div>
-                <p className="text-sm font-semibold">Dealer-level diagnostics</p>
-                <p className="text-xs text-ink-400">All makes & models covered</p>
-              </div>
-            </div>
+          <div className="animate-fade-up" style={{ animationDelay: ".15s" }}>
+            <QuickQuote />
           </div>
         </div>
       </section>
 
+      {/* Two audiences */}
+      <section className="container-s2 py-12" aria-label="Who we work with">
+        <div className="grid gap-5 md:grid-cols-2">
+          <Link href="/dealerships" className="card card-hover group p-8">
+            <span className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400 transition-colors group-hover:bg-brand-500 group-hover:text-ink-950">
+              <Building2 size={24} aria-hidden />
+            </span>
+            <h2 className="font-display text-2xl font-semibold">For dealerships & trade</h2>
+            <p className="mt-2 text-ink-400">
+              Stock moves, auction collections and customer home deliveries, with trade accounts and monthly invoicing.
+            </p>
+            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-400">Trade services <ArrowRight size={15} aria-hidden /></span>
+          </Link>
+          <a href={site.phoneHref} className="card card-hover group p-8">
+            <span className="mb-5 grid h-12 w-12 place-items-center rounded-xl bg-brand-500/15 text-brand-400 transition-colors group-hover:bg-brand-500 group-hover:text-ink-950">
+              <Siren size={24} aria-hidden />
+            </span>
+            <h2 className="font-display text-2xl font-semibold">Broken down or had an accident?</h2>
+            <p className="mt-2 text-ink-400">
+              Recovery across Birmingham and the West Midlands, 7 days a week, subject to availability. Price agreed on the phone.
+            </p>
+            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-brand-400"><Phone size={15} aria-hidden /> Call {site.phone}</span>
+          </a>
+        </div>
+      </section>
+
       {/* Services grid */}
-      <section className="container-s2 py-20" aria-labelledby="services-heading">
+      <section className="container-s2 py-16" aria-labelledby="services-heading">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">What we do</p>
-            <h2 id="services-heading" className="section-title">Services & pricing</h2>
+            <h2 id="services-heading" className="section-title">Transport & recovery services</h2>
           </div>
           <Link href="/services" className="btn-ghost">All services <ArrowRight size={16} /></Link>
         </div>
@@ -104,67 +115,42 @@ export default async function HomePage() {
               <h3 className="font-display text-lg font-semibold">{s.name}</h3>
               <p className="mt-2 text-sm text-ink-400">{s.short}</p>
               <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4 text-sm">
-                <span className="font-semibold text-brand-400">{s.priceOnRequest ? "Quote on request" : `From £${s.priceFrom}`}</span>
-                <span className="text-xs text-ink-500">{s.urgency === "same-day" ? "Same day" : s.turnaround}</span>
+                <span className="text-xs font-semibold uppercase tracking-wider text-brand-400">{audienceLabels[s.audience]}</span>
+                <ArrowRight size={14} className="text-ink-500" aria-hidden />
               </div>
             </Link>
           ))}
         </div>
       </section>
 
-      {/* Why choose us */}
-      <section className="border-y border-white/10 bg-ink-900/40 py-20" aria-labelledby="why-heading">
+      {/* How it works */}
+      <section className="border-y border-white/10 bg-ink-900/40 py-20" aria-labelledby="how-heading">
         <div className="container-s2">
-          <p className="eyebrow">Why S2</p>
-          <h2 id="why-heading" className="section-title mb-10">Why drivers choose us</h2>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {whyUs.map((w) => (
-              <div key={w.title} className="card p-6">
-                <w.icon size={22} className="mb-3 text-brand-500" aria-hidden />
-                <h3 className="font-semibold">{w.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-400">{w.body}</p>
-              </div>
+          <p className="eyebrow">How it works</p>
+          <h2 id="how-heading" className="section-title mb-10">Simple from quote to handover</h2>
+          <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li key={s.title} className="card relative p-6">
+                <span className="absolute right-5 top-5 font-display text-3xl font-bold text-white/10">{i + 1}</span>
+                <s.icon size={22} className="mb-3 text-brand-500" aria-hidden />
+                <h3 className="font-semibold">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-ink-400">{s.body}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="container-s2 py-20" aria-labelledby="reviews-heading">
-        <p className="eyebrow">Reviews</p>
-        <h2 id="reviews-heading" className="section-title mb-10">What customers say</h2>
-        <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-ink-900/50" />}>
-          <Testimonials />
-        </Suspense>
-      </section>
-
-      {/* Before / After */}
-      <section className="border-y border-white/10 bg-ink-900/40 py-20" aria-labelledby="ba-heading">
-        <div className="container-s2">
-          <p className="eyebrow">Our work</p>
-          <h2 id="ba-heading" className="section-title mb-10">Before & after</h2>
-          <BeforeAfter />
-        </div>
-      </section>
-
-      {/* Offers */}
-      <section className="container-s2 py-20" aria-labelledby="offers-heading">
-        <p className="eyebrow">Latest offers</p>
-        <h2 id="offers-heading" className="section-title mb-10">This month at S2</h2>
-        <div className="grid gap-5 md:grid-cols-3">
-          {[
-            { t: "Free brake check", d: "Book any service and we'll inspect your brakes free — with photos of what we find.", tag: "Free" },
-            { t: "£10 off full service", d: "Limited time deal — £10 off when you book a full service.", tag: "Save £10" },
-            { t: "Diagnostic fee refunded", d: "Full diagnostic fee refunded when we do the repair.", tag: "Popular" }
-          ].map((o) => (
-            <div key={o.t} className="card card-hover relative overflow-hidden p-6">
-              <span className="absolute right-4 top-4 rounded-full bg-brand-500/15 px-2.5 py-1 text-xs font-bold text-brand-400">{o.tag}</span>
-              <Award size={22} className="mb-3 text-brand-500" aria-hidden />
-              <h3 className="font-semibold">{o.t}</h3>
-              <p className="mt-2 text-sm text-ink-400">{o.d}</p>
-              <Link href="/contact" className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brand-400 hover:text-brand-300">
-                Book now <ArrowRight size={14} aria-hidden />
-              </Link>
+      {/* Why choose us */}
+      <section className="container-s2 py-20" aria-labelledby="why-heading">
+        <p className="eyebrow">Why S2</p>
+        <h2 id="why-heading" className="section-title mb-10">Why dealers trust us with their stock</h2>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {whyUs.map((w) => (
+            <div key={w.title} className="card p-6">
+              <w.icon size={22} className="mb-3 text-brand-500" aria-hidden />
+              <h3 className="font-semibold">{w.title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-ink-400">{w.body}</p>
             </div>
           ))}
         </div>
@@ -180,32 +166,29 @@ export default async function HomePage() {
               Can't find your answer? Ask the chat assistant in the corner, or <Link href="/contact" className="text-brand-400 underline-offset-2 hover:underline">get in touch</Link>.
             </p>
           </div>
-          <FAQAccordion faqs={generalFaqs.slice(0, 5)} />
+          <FAQAccordion faqs={generalFaqs} />
         </div>
       </section>
 
       {/* Contact strip */}
       <section className="container-s2 py-20" aria-labelledby="contact-heading">
-        <div className="card overflow-hidden lg:grid lg:grid-cols-2">
-          <div className="p-8 lg:p-10">
-            <p className="eyebrow">Get in touch</p>
-            <h2 id="contact-heading" className="section-title">Ready when you are</h2>
-            <ul className="mt-6 space-y-4 text-sm">
-              <li className="flex items-center gap-3"><Phone size={18} className="text-brand-500" aria-hidden /><a href={site.phoneHref} className="font-semibold hover:text-brand-400">{site.phone}</a></li>
-              <li className="flex items-center gap-3"><MapPin size={18} className="text-brand-500" aria-hidden />{site.address}</li>
-              <li className="flex items-start gap-3"><Clock size={18} className="mt-0.5 text-brand-500" aria-hidden /><span>{site.hours.map((h) => <span key={h.d} className="block">{h.d}: {h.h}</span>)}</span></li>
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link href="/contact" className="btn-primary">Make an enquiry</Link>
+        <div className="card relative overflow-hidden p-8 lg:p-12">
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,rgba(168,85,247,.15),transparent_60%)]" aria-hidden />
+          <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div>
+              <p className="eyebrow">Get in touch</p>
+              <h2 id="contact-heading" className="section-title">Got a car that needs moving?</h2>
+              <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ink-300">
+                <li className="flex items-center gap-2"><MapPin size={16} className="text-brand-500" aria-hidden />Based in {site.base}</li>
+                <li className="flex items-center gap-2"><Truck size={16} className="text-brand-500" aria-hidden />Transport: {site.coverage.transport}</li>
+                <li className="flex items-center gap-2"><Siren size={16} className="text-brand-500" aria-hidden />Recovery: {site.coverage.recovery}</li>
+              </ul>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/contact" className="btn-primary">Get a quote</Link>
+              <a href={site.phoneHref} className="btn-secondary"><Phone size={16} /> {site.phone}</a>
             </div>
           </div>
-          <iframe
-            title="Map to S2 Automotive"
-            src={site.mapsEmbed}
-            className="h-72 w-full border-0 lg:h-full"
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
         </div>
       </section>
     </>

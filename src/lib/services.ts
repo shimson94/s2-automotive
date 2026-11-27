@@ -1,139 +1,127 @@
+export type Audience = "trade" | "recovery" | "private";
+
 export type Service = {
   slug: string;
   name: string;
-  icon: string; // lucide icon name key used by ServiceIcon
+  icon: string; // key used by ServiceIcon
+  audience: Audience;
   short: string;
   description: string;
-  priceFrom: number;
-  priceTo?: number;
-  priceOnRequest?: boolean; // when true, display "Quote on request" instead of a price
-  turnaround: string;
-  urgency: "same-day" | "next-day" | "1-3 days" | "3-5 days";
-  category: "maintenance" | "repair" | "diagnostics";
-  symptoms: string[];
+  idealFor: string[];
   process: string[];
+  included: string[];
   faqs: { q: string; a: string }[];
   related: string[];
 };
 
+export const audienceLabels: Record<Audience, string> = {
+  trade: "Dealers & trade",
+  recovery: "Recovery",
+  private: "Private customers"
+};
+
 export const services: Service[] = [
   {
-    slug: "oil-change",
-    name: "Oil Change",
-    icon: "droplets",
-    short: "Fresh oil & filter to keep your engine protected.",
+    slug: "dealer-transport",
+    name: "Dealer & Trade Transport",
+    icon: "truck",
+    audience: "trade",
+    short: "Dealer-to-dealer, site-to-site and stock moves, anywhere in the UK.",
     description:
-      "A full oil and filter change using manufacturer-grade oil matched to your exact engine. We also top up essential fluids and give the car a quick visual health check while it's on the ramp.",
-    priceFrom: 30,
-    turnaround: "Under 1 hour — wait with a coffee",
-    urgency: "same-day",
-    category: "maintenance",
-    symptoms: ["Oil warning light", "Dark, gritty oil on the dipstick", "It's been 12 months or 9,000 miles", "Louder engine than usual"],
-    process: ["Book in & confirm the right oil spec for your engine", "Drain old oil & replace the filter", "Refill with manufacturer-grade oil", "Reset service indicator & visual health check"],
+      "Reliable vehicle movements for franchised and independent dealerships, car supermarkets, leasing companies and traders. Single cars or regular runs — collected on time, moved on a covered transporter, and delivered with a photo condition report at both ends.",
+    idealFor: ["Moving stock between branches", "Dealer-to-dealer sales and swaps", "Prep centre, bodyshop and smart repair runs", "Leasing and fleet movements"],
+    process: ["Send the job — collection, delivery and vehicle details", "Agreed price and collection slot confirmed", "Vehicle photographed and loaded at collection", "Delivered and signed off, with photos sent to you"],
+    included: ["Photo condition report at collection & delivery", "Goods-in-transit cover while it's with us", "Updates by phone, text or WhatsApp", "Monthly invoicing for trade accounts"],
     faqs: [
-      { q: "How long does it take?", a: "Usually 30–45 minutes. You're welcome to wait, or drop the car and collect later." },
-      { q: "Do you use genuine oil?", a: "We use manufacturer-approved oil matched to your engine spec — never generic bulk oil." }
+      { q: "Do you move vehicles on a trailer or drive them?", a: "Vehicles are moved on our transporter, so no miles are added and there's no wear on the car." },
+      { q: "Can you do regular runs?", a: "Yes. Plenty of our work is repeat runs for the same dealers. Set up a trade account and we'll invoice monthly." }
     ],
-    related: ["full-service", "general-repairs"]
+    related: ["auction-collections", "customer-deliveries"]
   },
   {
-    slug: "brakes",
-    name: "Brake & Pad Changes",
-    icon: "disc",
-    short: "Discs, pads and fluid — stop safely, every time.",
+    slug: "auction-collections",
+    name: "Auction Collections",
+    icon: "gavel",
+    audience: "trade",
+    short: "Collections from all major UK auction sites, straight to your forecourt.",
     description:
-      "Front or rear brake pads and discs supplied and fitted with quality branded parts. Every brake job includes a fluid check, caliper inspection and road test before handover.",
-    priceFrom: 50,
-    turnaround: "Same day in most cases",
-    urgency: "same-day",
-    category: "repair",
-    symptoms: ["Squealing or grinding when braking", "Vibration through the pedal", "Car pulling to one side", "Brake warning light", "Longer stopping distances"],
-    process: ["Free brake inspection & photos of wear", "Quote agreed before any work starts", "Quality pads/discs fitted", "Fluid checked, brakes bedded in & road tested"],
+      "Bought at auction? We'll collect from any of the major UK auction centres, deal with the release paperwork at the gate, and deliver to your site or prep centre. Non-runners and cars with no keys are no problem.",
+    idealFor: ["Physical and online auction purchases", "Multi-car collections", "Non-runners and damaged stock", "Direct delivery to prep or bodyshop"],
+    process: ["Send the release details and lot numbers", "Collected from the auction site", "Checked and photographed before loading", "Delivered to your forecourt or prep centre"],
+    included: ["Gate release handled for you", "Condition photos at collection", "Non-runners winched on", "Same or next-day collection where possible"],
     faqs: [
-      { q: "Pads only, or pads and discs?", a: "If discs are above minimum thickness and not lipped or warped, pads alone are fine. We'll show you the measurements either way." },
-      { q: "Are parts genuine?", a: "Yes — we use quality branded parts on every job, never cheap unbranded components." }
+      { q: "Which auctions do you collect from?", a: "All the major UK auction sites, plus independent auctions. Tell us where the car is and we'll quote." },
+      { q: "What if the car doesn't start?", a: "Not a problem. Our transporter has a winch, so non-runners can be loaded safely." }
     ],
-    related: ["suspension", "full-service"]
+    related: ["dealer-transport", "non-runner-transport"]
   },
   {
-    slug: "full-service",
-    name: "Full Service",
-    icon: "clipboard",
-    short: "Comprehensive multi-point service & written health report.",
+    slug: "customer-deliveries",
+    name: "Customer Home Deliveries",
+    icon: "key",
+    audience: "trade",
+    short: "Hand sold cars to your customers at their door, presented properly.",
     description:
-      "Our most popular service: oil & filter change, air filter, plug check, brakes, suspension, steering, tyres, lights, battery and all fluids — finished with a written health report in plain English.",
-    priceFrom: 60,
-    turnaround: "Same day (book a morning slot)",
-    urgency: "next-day",
-    category: "maintenance",
-    symptoms: ["Annual service due", "Buying or selling a car", "High mileage since the last check", "Preparing for a long trip or MOT"],
-    process: ["Multi-point inspection on the ramp", "Oil, oil filter & air filter replaced", "Brakes, suspension & tyres measured", "Written health report + advisories, no jargon"],
+      "Sold a car to a customer who lives miles away? We'll deliver it to their door on your behalf, clean, on time and handed over professionally. Part-exchange vehicles can come back on the same trip.",
+    idealFor: ["Distance and online sales", "Part-exchange collections on the same trip", "Returns and swaps", "Premium handovers"],
+    process: ["Send the customer and vehicle details", "Delivery time agreed with your customer", "Vehicle delivered and handed over", "Signed delivery note and photos sent back to you"],
+    included: ["Delivery slot arranged with the customer", "Photo and signature proof of delivery", "Part-exchange collected on the return leg", "Friendly, professional handover"],
     faqs: [
-      { q: "Will it affect my warranty?", a: "No. We use approved parts and stamp your service book/digital record, which protects manufacturer warranties." },
-      { q: "What if you find a fault?", a: "We call you with photos and a price before doing anything extra. Nothing is fitted without your approval." }
+      { q: "Can you bring back the part-exchange?", a: "Yes. We can collect the part-ex at the same handover and bring it back to your site." },
+      { q: "Will my customer get updates?", a: "We'll contact your customer directly to arrange the time, and keep you updated throughout." }
     ],
-    related: ["oil-change", "diagnostics"]
+    related: ["dealer-transport", "auction-collections"]
   },
   {
-    slug: "diagnostics",
-    name: "Diagnostics",
-    icon: "scan",
-    short: "Top-of-the-range computer scanner diagnosis.",
+    slug: "breakdown-recovery",
+    name: "Breakdown Recovery",
+    icon: "siren",
+    audience: "recovery",
+    short: "Broken down? We'll get you and your car somewhere safe.",
     description:
-      "Dealer-level diagnostic equipment that reads every module in your car — engine, gearbox, ABS, airbags, electrics. We find the actual fault, explain it simply, and quote the fix before touching anything.",
-    priceFrom: 20,
-    turnaround: "Same day — most scans under 1 hour",
-    urgency: "same-day",
-    category: "diagnostics",
-    symptoms: ["Engine management light", "Car in limp mode", "Intermittent electrical faults", "Poor running, misfires or stalling", "Warning lights after a repair elsewhere"],
-    process: ["Full-system scan with dealer-level equipment", "Live data & guided tests to confirm the real fault", "Plain-English report of what we found", "Fixed quote for the repair — you decide"],
+      "Broken down at home, at work or at the roadside around Birmingham and the West Midlands? Call us and we'll recover your vehicle to your garage, your home or wherever you need it, at a price agreed on the phone.",
+    idealFor: ["Roadside breakdowns", "Cars that won't start at home", "Getting a car to a garage or MOT centre", "Flat batteries, clutch and gearbox failures"],
+    process: ["Call us and tell us where you are", "Price and arrival estimate agreed on the phone", "We arrive and load your car safely", "Dropped where you need it, with you along for the ride if needed"],
+    included: ["Price agreed before we set off", "Non-runners winched on", "Taken to any garage or address", "Card, cash or bank transfer accepted"],
     faqs: [
-      { q: "Is the scan fee deducted if I go ahead?", a: "Yes — if we do the repair, the diagnostic fee comes off the bill." },
-      { q: "Can you diagnose any make?", a: "Yes. Our equipment covers all major manufacturers including BMW, Audi, VW, Mercedes, Ford, Vauxhall and JLR." }
+      { q: "How quickly can you get to me?", a: "It depends where you are and what we're already booked on. Call us and we'll give you an honest arrival estimate before you commit." },
+      { q: "Can I travel with my car?", a: "Usually, yes. Let us know when you call how many people need a lift." }
     ],
-    related: ["general-repairs", "full-service"]
+    related: ["accident-recovery", "non-runner-transport"]
   },
   {
-    slug: "suspension",
-    name: "Suspension Work",
-    icon: "waves",
-    short: "Shocks, springs, bushes & drop links.",
+    slug: "accident-recovery",
+    name: "Accident Recovery",
+    icon: "car",
+    audience: "recovery",
+    short: "Careful recovery of accident-damaged vehicles to a bodyshop, storage or home.",
     description:
-      "From a knock over speed bumps to a full suspension overhaul — we replace shocks, springs, drop links, bushes, wishbones and top mounts with quality parts, and road test everything before handover.",
-    priceFrom: 79,
-    priceTo: 450,
-    priceOnRequest: true,
-    turnaround: "Varies by job — quoted upfront",
-    urgency: "1-3 days",
-    category: "repair",
-    symptoms: ["Knocking or clunking over bumps", "Car sitting low on one corner", "Uneven tyre wear", "Wandering or vague steering", "Excessive bouncing"],
-    process: ["Road test & ramp inspection to isolate the noise", "Photos/video of the worn component", "Quote agreed, quality parts ordered", "Fitted, torqued to spec & road tested"],
+      "After an accident the last thing you need is more hassle. We recover damaged vehicles from the scene or from a holding yard to your bodyshop, home or chosen storage, and handle them with care.",
+    idealFor: ["Recovery after a collision", "Moving from police or holding yards", "Delivery to your insurer's bodyshop", "Damaged vehicles that can't be driven"],
+    process: ["Call us with the location and vehicle details", "Price agreed and recovery arranged", "Vehicle photographed and loaded safely", "Delivered to the bodyshop, home or storage"],
+    included: ["Photos of the vehicle's condition for your records", "Winch loading for non-rolling vehicles", "Delivery to any bodyshop or address", "Clear paperwork for insurers"],
     faqs: [
-      { q: "Do I need springs in pairs?", a: "We recommend replacing springs and shocks in axle pairs for balanced handling — but we'll always give you the choice." },
-      { q: "Will I need an alignment?", a: "After wishbones, track rods or springs, yes — we'll tell you upfront if it's needed." }
+      { q: "Can you take my car to my insurer's repairer?", a: "Yes. Give us the address and any reference number and we'll deliver it there." },
+      { q: "Will you send photos?", a: "Yes. We photograph the vehicle before loading so you have a record for your insurer." }
     ],
-    related: ["brakes", "general-repairs"]
+    related: ["breakdown-recovery", "non-runner-transport"]
   },
   {
-    slug: "general-repairs",
-    name: "General Repairs & Maintenance",
+    slug: "non-runner-transport",
+    name: "Non-Runner & Private Car Transport",
     icon: "wrench",
-    short: "Clutches, cambelts, exhausts — all makes & models.",
+    audience: "private",
+    short: "Project cars, SORN vehicles, private sales and house moves, door to door.",
     description:
-      "Whatever the fault, we repair all makes and models: clutches, cambelts and water pumps, exhausts, batteries, cooling systems, starter motors and more. Fixed quotes before work starts.",
-    priceFrom: 49,
-    priceTo: 999,
-    priceOnRequest: true,
-    turnaround: "Varies by job — quoted upfront",
-    urgency: "1-3 days",
-    category: "repair",
-    symptoms: ["Any warning light or unusual noise", "Overheating", "Clutch slipping or heavy", "Blowing exhaust", "Car struggling to start"],
-    process: ["Describe the fault or book a diagnostic", "Inspection & fixed quote before work starts", "Quality parts fitted", "Road tested before handover"],
+      "Bought a car privately miles away, moving house, or need a project car or SORN vehicle moved? We'll collect and deliver anywhere in the UK, running or not.",
+    idealFor: ["Private and eBay purchases", "Project, classic and SORN vehicles", "Moving house or relocating", "Cars without tax or MOT"],
+    process: ["Tell us the collection and delivery addresses", "Agreed price and date confirmed", "Collected, photographed and loaded", "Delivered to your door"],
+    included: ["Runners and non-runners", "No mileage added", "Photo condition report", "Nationwide coverage"],
     faqs: [
-      { q: "Do you work on my make of car?", a: "Almost certainly — we work on all major makes and models, petrol, diesel and hybrid." },
-      { q: "How do quotes work?", a: "Fixed quotes before work starts. If we find anything extra, we call with photos and a price first." }
+      { q: "Can you move a car with no tax or MOT?", a: "Yes. Because it's on our transporter, it doesn't need to be taxed or MOT'd to be moved." },
+      { q: "Do I need to be there at both ends?", a: "Someone needs to hand the keys over and receive the car, but it doesn't have to be you." }
     ],
-    related: ["diagnostics", "full-service"]
+    related: ["breakdown-recovery", "dealer-transport"]
   }
 ];
 
